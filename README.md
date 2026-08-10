@@ -334,7 +334,8 @@ fastlane prod
 
 ### Release Script
 
-1. Ensure all tests are passing on the main branch
+1. Build from the beta branch
+1. Ensure all tests are passing on the beta branch
 1. Review and resolve [security alerts](https://github.com/inaturalist/iNaturalistReactNative/security)
 1. Manual testing
     1. Install a "Release" build on an iOS device
@@ -347,12 +348,13 @@ fastlane prod
             1. Change to observations view and view an observation
             1. Go to the observers profile
             1. Go to one project this user joined (if not available try another user)
-            1. Sign in
+            1. Log in
             1. Make an observation by taking a new photo in the AI Camera; tap "Upload Now" to upload immediately; wait for upload to complete before moving on
             1. Make an observation by taking a new photo in the StandardCamera; save without upload
             1. Make an observation by importing an existing; save without upload
             1. Make an observation without a photo; save without upload
             1. Upload from the toolbar on MyObs
+            1. Check the Activity tab to show images and all names
         1. Offline
             1. Go into airplane mode
             1. Make an observation by taking a new photo in the AICamera
@@ -372,12 +374,13 @@ fastlane prod
 1. Write release notes based on commits since the last release. Try to keep them brief but emphasize what's new and what's fixed. Just keep them in a text editor; you'll save them at a later step.
 1. Edit `package.json` and update the `version` per semantic versioning rules: bump the patch version if the only changes were bug fixes, bump minor version if there were new features, and bump the major version if the app was completely re-written or can't import data from previous versions.
 1. `npm install` to set the version in `package-lock.json`
+1. `npm run legal-generate` to re-generate the licenses to show in the app (based on current dependencies)
 1. Commit changes
 1. `bundle exec fastlane tag` to create a tag and bump the build number. You'll be prompted to enter those release notes you wrote. (:wq to save and exit)
 1. `bundle exec fastlane release` to build and push a release to Github
 1. `bundle exec fastlane internal` to distribute the builds to internal test groups in TestFlight and the Play Store
 1. `bundle exec fastlane beta` to distribute the builds to external test groups in TestFlight and the Play Store
-1. If it's the end of the release cycle, `bundle exec fastlane prod` to prepare an App Store release on App Store Connect. You'll be prompted to write custom release notes that summarize changes since the last App Store release (not since the last build).
+1. If it's the end of the release cycle, `bundle exec fastlane prod` to prepare an App Store release on App Store Connect.
 After this command line call, attach the latest build to the new version in the App Store Connect UI on the web and submit for review with manual release control. Haven't figured out a good way to automate this without submitting to review at the same time, maybe impossible.
 1. After receiving OK during iteration meeting, make App Store release available
     1. Start the staged release in App Store Connect

@@ -1,8 +1,8 @@
-import type { NavigationProp, ParamListBase } from "@react-navigation/native";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { useQueryClient } from "@tanstack/react-query";
 import { fetchSubscriptions } from "api/observations";
 import type { ApiComment, ApiIdentification, ApiObservation } from "api/types";
+import type { TabStackScreenProps } from "navigation/types";
 import { RealmContext } from "providers/contexts";
 import {
   useCallback,
@@ -10,7 +10,9 @@ import {
   useReducer,
 } from "react";
 import Observation from "realmModels/Observation";
-import type { RealmObservation, RealmTaxon, RealmUser } from "realmModels/types";
+import type { RealmObservation, RealmTaxon } from "realmModels/types";
+import type { UserPojo } from "realmModels/User";
+import User from "realmModels/User";
 import { log } from "sharedHelpers/logger";
 import safeRealmWrite from "sharedHelpers/safeRealmWrite";
 import {
@@ -42,7 +44,7 @@ const SET_INITIAL_OBSERVATION = "SET_INITIAL_OBSERVATION";
 const ADD_ACTIVITY_ITEM = "ADD_ACTIVITY_ITEM";
 const LOADING_ACTIVITY_ITEM = "LOADING_ACTIVITY_ITEM";
 
-interface AgreeIdentification {
+export interface AgreeIdentification {
   taxon: RealmTaxon;
 }
 
@@ -132,7 +134,7 @@ interface UseObsDetailsSharedLogicParams {
   markDeletedLocally: ( ) => void;
   setRemoteObsWasDeleted: ( deleted: boolean ) => void;
   fetchRemoteObservationError: { status?: number } | null;
-  currentUser: RealmUser | null;
+  currentUser: UserPojo | null;
   belongsToCurrentUser: boolean;
   isRefetching: boolean;
   refetchRemoteObservation: ( ) => void;
@@ -179,8 +181,7 @@ const useObsDetailsSharedLogic = ( {
   refetchRemoteObservation,
 }: UseObsDetailsSharedLogicParams ): UseObsDetailsSharedLogicReturn => {
   const setObservations = useStore( state => state.setObservations );
-  // TODO: replace with central types
-  const navigation = useNavigation<NavigationProp<ParamListBase>>( );
+  const navigation = useNavigation<TabStackScreenProps<"ObsDetails">["navigation"]>( );
   const realm = useRealm( );
   const [state, dispatch] = useReducer( reducer, initialState );
   const queryClient = useQueryClient( );
@@ -320,8 +321,9 @@ const useObsDetailsSharedLogic = ( {
         taxon = realm?.objectForPrimaryKey( "Taxon", createdIdent.taxon.id );
       }
       taxon = taxon || createdIdent.taxon;
+      const realmUser = User.currentUser( realm );
       safeRealmWrite( realm, ( ) => {
-        createdIdent.user = currentUser;
+        if ( realmUser ) createdIdent.user = realmUser;
         if ( taxon ) createdIdent.taxon = taxon;
         localObservation?.identifications?.push( createdIdent );
       }, "setting local identification in ObsDetailsContainer" );
@@ -332,7 +334,6 @@ const useObsDetailsSharedLogic = ( {
     }
   }, [
     belongsToCurrentUser,
-    currentUser,
     localObservation?.identifications,
     realm,
     refetchRemoteObservation,
@@ -342,10 +343,11 @@ const useObsDetailsSharedLogic = ( {
   const handleCommentMutationSuccess = useCallback( ( data: ApiComment[] ) => {
     refetchRemoteObservation( );
     if ( belongsToCurrentUser ) {
+      const realmUser = User.currentUser( realm );
       safeRealmWrite( realm, ( ) => {
         const localComments = localObservation?.comments;
         const newComment = data[0];
-        newComment.user = currentUser;
+        if ( realmUser ) newComment.user = realmUser;
         localComments?.push( newComment );
       }, "setting local comment in ObsDetailsContainer" );
       const updatedLocalObservation = realm.objectForPrimaryKey( "Observation", uuid );
@@ -353,7 +355,6 @@ const useObsDetailsSharedLogic = ( {
     }
   }, [
     belongsToCurrentUser,
-    currentUser,
     localObservation?.comments,
     realm,
     refetchRemoteObservation,

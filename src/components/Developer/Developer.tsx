@@ -17,7 +17,10 @@ import { t } from "i18next";
 import React, { useState } from "react";
 import { I18nManager, Platform, Text } from "react-native";
 import Config from "react-native-config";
+import DeviceInfo from "react-native-device-info";
 import RNRestart from "react-native-restart";
+import { useFeatureFlag } from "sharedHooks";
+import { FeatureFlag } from "stores/createFeatureFlagSlice";
 
 import {
   CODE, H1, H2, P,
@@ -176,56 +179,54 @@ const DebugTools = () => {
         text="LOG IN AGAIN"
         className="mb-5"
       />
-      { // eslint-disable-next-line no-undef
-        __DEV__ && (
-          <>
-            <Button
-              onPress={() => navigation.navigate( "UILibrary" )}
-              text="UI LIBRARY"
-              className="mb-5"
-            />
-            <Button
-              onPress={() => { throw new Error( "Test error" ); }}
-              text="TEST ERROR"
-              className="mb-5"
-            />
-            <Button
-              onPress={() => {
-                throw new INatApiError( {
-                  error: "Test error",
-                  status: 422,
-                  context: {
-                    routeName: "MyObservations",
-                    timestamp: new Date().toISOString(),
-                  },
-                } );
-              }}
-              text="TEST INATAPIERROR"
-              className="mb-5"
-            />
-            <Button
-              onPress={() => {
-                throw new INatApiTooManyRequestsError( {
-                  routeName: "TaxonDetails",
+      {__DEV__ && (
+        <>
+          <Button
+            onPress={() => navigation.navigate( "UILibrary" )}
+            text="UI LIBRARY"
+            className="mb-5"
+          />
+          <Button
+            onPress={() => { throw new Error( "Test error" ); }}
+            text="TEST ERROR"
+            className="mb-5"
+          />
+          <Button
+            onPress={() => {
+              throw new INatApiError( {
+                error: "Test error",
+                status: 422,
+                context: {
+                  routeName: "MyObservations",
                   timestamp: new Date().toISOString(),
-                } );
-              }}
-              text="TEST API TOO MANY REQUESTS ERROR"
-              className="mb-5"
-            />
-            <Button
-              onPress={async () => { throw new Error( "Test error in promise" ); }}
-              text="TEST UNHANDLED PROMISE REJECTION"
-              className="mb-5"
-            />
-            <Button
-              onPress={toggleRTLandLTR}
-              text="TOGGLE RTL<>LTR"
-              className="mb-5"
-            />
-          </>
-        )
-      }
+                },
+              } );
+            }}
+            text="TEST INATAPIERROR"
+            className="mb-5"
+          />
+          <Button
+            onPress={() => {
+              throw new INatApiTooManyRequestsError( {
+                routeName: "TaxonDetails",
+                timestamp: new Date().toISOString(),
+              } );
+            }}
+            text="TEST API TOO MANY REQUESTS ERROR"
+            className="mb-5"
+          />
+          <Button
+            onPress={async () => { throw new Error( "Test error in promise" ); }}
+            text="TEST UNHANDLED PROMISE REJECTION"
+            className="mb-5"
+          />
+          <Button
+            onPress={toggleRTLandLTR}
+            text="TOGGLE RTL<>LTR"
+            className="mb-5"
+          />
+        </>
+      )}
     </>
   );
 };
@@ -258,6 +259,30 @@ const PathStats = () => {
   );
 };
 
+// Temporary diagnostic use of admin/testflight config.
+const TestFlightAdminFeatureFlagTest = () => {
+  const enabled = useFeatureFlag( FeatureFlag.TestFlightAdminMessageEnabled );
+  const label = `Test message "Feature Flags for Admins in TestFlight" is: ${enabled
+    ? "Enabled"
+    : "Disabled"}`;
+  // eslint-disable-next-line max-len
+  const description = "(Should be \"Enabled\" if user is logged in and this is a build installed from TestFlight OR if the feature flag is manually overridden above.)";
+  // eslint-disable-next-line max-len
+  const resolvedInstallerPackageName = `Resolved DeviceInfo.getInstallerPackageNameSync(): ${DeviceInfo.getInstallerPackageNameSync()}`;
+  return (
+    <>
+      <H1>Temporary Feature Flag Config Test</H1>
+      <P>
+        {label}
+      </P>
+      <P>{description}</P>
+      <P>
+        {resolvedInstallerPackageName}
+      </P>
+    </>
+  );
+};
+
 const Developer = () => {
   return (
     <ScrollViewWrapper>
@@ -268,6 +293,8 @@ const Developer = () => {
         <FeatureFlags />
         <PathStats />
         <AppFileSizes />
+        {/* TODO: remove once MOB-1573 is validated in TestFlight */}
+        <TestFlightAdminFeatureFlagTest />
       </View>
 
     </ScrollViewWrapper>

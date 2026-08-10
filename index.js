@@ -7,9 +7,8 @@ import "react-native-get-random-values";
 import "react-native-url-polyfill/auto";
 
 import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
-import { Alert, AppRegistry } from "react-native";
+import { Alert, AppRegistry, LogBox } from "react-native";
 import { getCurrentRoute } from "navigation/navigationUtils";
-import { zustandStorage } from "stores/useStore";
 import zustandMMKVBackingStorage from "stores/zustandMMKVBackingStorage";
 import {
   QueryClient,
@@ -28,20 +27,29 @@ import Config from "react-native-config";
 import { setJSExceptionHandler, setNativeExceptionHandler } from "react-native-exception-handler";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
-import { getInstallID, store as installDataMMKVStorage } from "sharedHelpers/installData";
+import {
+  getInstallID,
+  store as installDataMMKVStorage,
+  LAST_CRASH_DATA,
+} from "sharedHelpers/installData";
 import { reactQueryRetry } from "sharedHelpers/logging";
 import DeviceInfo from "react-native-device-info";
-import useRozenite from "sharedHooks/useRozenite";
+import useRozenite, { HaltedLaunch, shouldHaltLaunchForDebug } from "sharedHooks/useRozenite";
+import { createMMKVStorageAdapter } from "@rozenite/storage-plugin";
 import { name as appName } from "./app.json";
 import { log } from "./react-native-logs.config";
 import { getUserAgent } from "./src/api/userAgent";
 
 const logger = log.extend( "index.js" );
 
+LogBox.ignoreLogs( [
+  // ignore deprecation warning from Firebase. Will be handled with MOB-1630.
+  /Firebase Web modular SDK API/,
+] );
+
 // Log all unhandled promise rejections in release builds. Otherwise they will
 // die in silence. Debug builds have a more useful UI w/ desymbolicated stack
 // traces
-/* eslint-disable no-undef */
 if (
   !__DEV__
   && typeof (
@@ -104,7 +112,7 @@ setNativeExceptionHandler(
       };
 
       // Store crash data for retrieval on next app launch
-      zustandStorage.setItem( "LAST_CRASH_DATA", JSON.stringify( crashData ) );
+      installDataMMKVStorage.setItem( LAST_CRASH_DATA, JSON.stringify( crashData ) );
 
       logger.error( `Native Error: ${exceptionString}`, JSON.stringify( crashData ) );
     } catch ( e ) {
@@ -136,35 +144,45 @@ const queryClient = new QueryClient( {
   },
 } );
 
-const AppWithProviders = ( ) => {
-  // note: Rozenite plugins are automatically disabled / noops in Production builds
-  useRozenite( {
-    queryClient,
-    mmkvStorages: {
+const storageAdapters = [
+  createMMKVStorageAdapter( {
+    storages: {
       "persisted-zustand": zustandMMKVBackingStorage,
       "install-data": installDataMMKVStorage,
     },
-  } );
+  } ),
+];
 
-  return (
-    <QueryClientProvider client={queryClient}>
-      <RealmProvider>
-        <SafeAreaProvider>
-          <INatPaperProvider>
-            <GestureHandlerRootView className="flex-1">
-              <BottomSheetModalProvider>
-                <OfflineNavigationGuard>
-                  <ErrorBoundary>
-                    <App />
-                  </ErrorBoundary>
-                </OfflineNavigationGuard>
-              </BottomSheetModalProvider>
-            </GestureHandlerRootView>
-          </INatPaperProvider>
-        </SafeAreaProvider>
-      </RealmProvider>
-    </QueryClientProvider>
-  );
+// no-op component to invoke useRozenite alongside <App /> w/ full providers.
+const RozeniteContainer = () => {
+  // note: Rozenite plugins are automatically disabled / noops in Production builds
+  useRozenite( { storageAdapters } );
+  return null;
 };
 
-AppRegistry.registerComponent( appName, ( ) => AppWithProviders );
+const AppWithProviders = ( ) => (
+  <QueryClientProvider client={queryClient}>
+    <RealmProvider>
+      <SafeAreaProvider>
+        <INatPaperProvider>
+          <GestureHandlerRootView className="flex-1">
+            <BottomSheetModalProvider>
+              <OfflineNavigationGuard>
+                <ErrorBoundary>
+                  <App />
+                  <RozeniteContainer />
+                </ErrorBoundary>
+              </OfflineNavigationGuard>
+            </BottomSheetModalProvider>
+          </GestureHandlerRootView>
+        </INatPaperProvider>
+      </SafeAreaProvider>
+    </RealmProvider>
+  </QueryClientProvider>
+);
+if ( __DEV__ && shouldHaltLaunchForDebug( ) ) {
+  const HaltedWrappedApp = ( ) => <HaltedLaunch><AppWithProviders /></HaltedLaunch>;
+  AppRegistry.registerComponent( appName, ( ) => HaltedWrappedApp );
+} else {
+  AppRegistry.registerComponent( appName, ( ) => AppWithProviders );
+}

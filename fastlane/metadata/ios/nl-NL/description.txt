@@ -1,14 +1,12 @@
-Richt de camera op planten, dieren en schimmels om suggesties voor soorten te zien terwijl je buiten bent, of importeer foto's uit je bibliotheek. iNaturalist helpt miljoenen mensen zoals jij om meer te weten te komen over de natuur met behulp van AI-suggesties die worden ondersteund door een wereldwijde gemeenschap van deskundige natuurliefhebbers.
+Je foto's van planten, dieren, schimmels en meer kunnen de natuur over de hele wereld beschermen. iNaturalist is gratis, non-profit en wordt door de gemeenschap gefinancierd.
 
-iNaturalist gaat veel verder dan AI determinaties alleen — jouw waarnemingen worden beoordeeld door echte mensen en gedeeld met de  wetenschap om soorten te beschermen.
+iNaturalist helpt miljoenen mensen de natuur om hen heen te leren kennen en te documenteren. Richt uw camera op planten, dieren en schimmels om onmiddellijke determinatiesuggesties te krijgen en deel vervolgens uw foto's of geluidsopnames als "waarneming". Daarna wordt uw waarneming beoordeeld door een wereldwijde gemeenschap van goed geïnformeerde natuurliefhebbers, om deze te veranderen in nuttige data voor de wetenschap en natuurbehoud. Je dagelijkse nieuwsgierigheid kan rechtstreeks bijdragen aan de bescherming van de natuur en je hebt geen ervaring of kennis nodig om aan de slag te gaan.
+
+iNaturalist is een missiegedreven non-profitorganisatie die zich inzet voor het verbinden van mensen met de natuur en het bevorderen van biodiversiteitswetenschap en natuurbehoud en is gratis beschikbaar dankzij de gulle steun van onze gemeenschap.
 
 BELANGRIJKSTE FUNCTIES
-Determineer soorten uit de hele wereld
-Houd een overzicht bij van de soorten die je ziet
-Draag bij aan de wetenschap door je waarnemingen te delen
-Verkennen en beschermen van biodiversiteit 
-Maak verbinding met en leer van andere natuurliefhebbers
-
-iNaturalist's missie is om mensen te verbinden met de natuur en om wetenschap en natuurbehoud te bevorderen - en dat allemaal nonprofit. iNaturalist is gratis beschikbaar dankzij de genereuze steun van onze gemeenschap van donateurs.
-
-Ontdek, ervaar en lees nog meer op https://www.inaturalist.org.
+- Determineer soorten van uit de hele wereld
+- Draag bij aan de wetenschap door je waarnemingen te delen
+- Houd een overzicht bij van de soorten die je ziet
+- Verken en bescherm de biodiversiteit 
+- Maak verbinding met en leer van andere natuurliefhebbers

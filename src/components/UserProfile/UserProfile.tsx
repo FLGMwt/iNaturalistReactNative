@@ -9,6 +9,7 @@ import {
   Button,
   Heading1,
   Heading4,
+  INatIconButton,
   List2,
   OverviewCounts,
   ScrollViewWrapper,
@@ -18,20 +19,26 @@ import {
 } from "components/SharedComponents";
 import { View } from "components/styledComponents";
 import type { TabStackScreenProps } from "navigation/types";
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import User from "realmModels/User";
 import { formatLongDate } from "sharedHelpers/dateAndTime";
 import {
   useAuthenticatedQuery,
   useCurrentUser,
+  useFeatureFlag,
   useTranslation,
 } from "sharedHooks";
+import useNavigateToAccountSettings from "sharedHooks/useNavigateToAccountSettings";
+import { FeatureFlag } from "stores/createFeatureFlagSlice";
 import useStore from "stores/useStore";
+import colors from "styles/tailwindColors";
 
 import FollowButtonContainer from "./FollowButtonContainer";
 import UnfollowSheet from "./UnfollowSheet";
 
 const UserProfile = ( ) => {
+  const newsEnabled = useFeatureFlag( FeatureFlag.NewsEnabled );
+
   const setExploreView = useStore( state => state.setExploreView );
   const navigation = useNavigation <TabStackScreenProps<"UserProfile">["navigation"]>( );
   const currentUser = useCurrentUser( );
@@ -42,10 +49,13 @@ const UserProfile = ( ) => {
   const { t, i18n } = useTranslation( );
 
   const fetchId = userId || login;
-  const { data: remoteUser, isError, error }: {
+  const {
+    data: remoteUser, isError, error, refetch: refetchUser,
+  }: {
     data: ApiUser | null;
     isError: boolean;
     error: INatApiError | ErrorWithResponse;
+    refetch: ( ) => void;
   } = useAuthenticatedQuery(
     ["fetchRemoteUser", fetchId],
     optsWithAuth => fetchRemoteUser( fetchId, {}, optsWithAuth ),
@@ -74,18 +84,29 @@ const UserProfile = ( ) => {
     },
   );
 
-  // useEffect( ( ) => {
-  //   const headerRight = ( ) => currentUser?.login === user?.login && (
-  //     <INatIconButton
-  //       icon="pencil"
-  //       color={colors.darkGray}
-  //       size={22}
-  //       accessibilityLabel={t( "Edit" )}
-  //     />
-  //   );
+  const isCurrentUser = !!currentUser && currentUser?.login === user?.login;
+  const navigateToAccountSettings = useNavigateToAccountSettings( { onFinish: refetchUser } );
 
-  //   navigation.setOptions( { headerRight } );
-  // }, [navigation, user, currentUser] );
+  const headerRight = useCallback(
+    ( ) => ( isCurrentUser
+      ? (
+        <INatIconButton
+          testID="UserProfile.editButton"
+          onPress={navigateToAccountSettings}
+          icon="pencil"
+          color={String( colors?.darkGray )}
+          size={22}
+          accessibilityLabel={t( "Edit" )}
+        />
+      )
+      : null ),
+    [isCurrentUser, navigateToAccountSettings, t],
+  );
+
+  useEffect(
+    ( ) => navigation.setOptions( { headerRight } ),
+    [headerRight, navigation],
+  );
 
   if ( isError && error?.status === 404 ) {
     return (
@@ -123,6 +144,14 @@ const UserProfile = ( ) => {
     } );
   };
 
+  const onJournalPostsPressed = ( ) => {
+    navigation.navigate( "Journal", {
+      userIcon: User.uri( user ),
+      userId: user?.id,
+      userLogin: user?.login,
+    } );
+  };
+
   return (
     <ScrollViewWrapper testID="UserProfile">
       <View
@@ -139,9 +168,11 @@ const UserProfile = ( ) => {
         )}
       </View>
       <OverviewCounts
+        newsEnabled={newsEnabled}
         counts={user}
         onObservationPressed={onObservationPressed}
         onSpeciesPressed={onSpeciesPressed}
+        onJournalPostsPressed={onJournalPostsPressed}
       />
       <View className="mx-3">
         {currentUser?.login !== user?.login && (
@@ -180,12 +211,18 @@ const UserProfile = ( ) => {
           </Heading4>
           <Button
             text={t( "VIEW-FOLLOWERS" )}
-            onPress={( ) => navigation.navigate( "FollowersList", { user } )}
+            onPress={( ) => navigation.navigate( "FollowersList", {
+              userId,
+              userLogin: user.login,
+            } )}
           />
           <Button
             className="mt-6"
             text={t( "VIEW-FOLLOWING" )}
-            onPress={( ) => navigation.navigate( "FollowingList", { user } )}
+            onPress={( ) => navigation.navigate( "FollowingList", {
+              userId,
+              userLogin: user.login,
+            } )}
           />
         </View>
         <Body2 className="mb-5">

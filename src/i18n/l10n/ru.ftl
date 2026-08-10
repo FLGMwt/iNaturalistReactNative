@@ -34,12 +34,19 @@ Add-Location = Добавить локацию
 ADD-LOCATION-FOR-BETTER-IDS = ДОБАВЬТЕ МЕСТОПО́ЛОЖЕНИЕ ДЛЯ ЛУЧШЕЙ ИДЕНТИФИКАЦИИ
 Add-location-to-refresh-suggestions = Добавьте местоположение, чтобы облегчить предлагаемые идентификации
 Add-observations = Добавить наблюдения
-ADD-OPTIONAL-COMMENT = ДОБАВИТЬ НЕОБЯЗАТЕЛЬНЫЙ КОММЕНТАРИЙ
 Add-optional-notes = Добавить заметки
+Add-to-Projects = Add to Projects
+ADD-TO-PROJECTS = ADD TO PROJECTS
+Added-to-X-Projects =
+    Added to { $count } { $count ->
+        [one] Project
+       *[other] Projects
+    }
 Adds-ID = Добавление идентификации
 Adds-your-vote-of-agreement = Добавляет свой голос согласия
 Adds-your-vote-of-disagreement = Добавляет свой голос несогласия
 Advanced-Mode = Расширенный режим
+Advanced-Search = Advanced Search
 ADVANCED-SETTINGS = РАСШИРЕННЫЕ НАСТРОЙКИ
 Affiliation = Принадлежность: { $site }
 After-capturing-or-importing-photos-show = Показать после снятия фото и его импорта
@@ -54,6 +61,7 @@ All-observation-options--list = Все варианты наблюдения: к
 All-observations = Все наблюдения
 All-observations-need-a-date-and-location-to-be-used-for-science = Чтобы учёные могли использовать наблюдения iNaturalist, представленные наблюдения должны содержать дату и местоположение. Пожалуйста, дополните данные наблюдений, если требуется дополнительная информация.
 All-organisms = Все организмы
+All-required-fields-have-been-filled = All required fields have been filled
 all-rights-reserved = Все права защищены
 All-taxa = Все таксоны
 ALL-USERS-EXCEPT = ВСЕ ПОЛЬЗОВАТЕЛИ, КРОМЕ
@@ -83,6 +91,7 @@ attribution-cc-by-nd = некоторые права защищены (CC BY-ND)
 attribution-cc-by-sa = некоторые права защищены (CC BY-SA)
 August = Август
 BACK-TO-LOGIN = ВЕРНУТЬСЯ КО ВХОДУ
+BLOG = БЛОГ
 Bulk-importer = Оптовый импорт
 By-exiting-changes-not-saved = При выходе изменения в вашем наблюдении не сохраняются.
 By-exiting-observation-not-saved = При выходе из игры ваше наблюдение не будет сохранено.
@@ -108,9 +117,9 @@ CHANGE-DATE = СМЕНИТЬ ДАТУ
 Change-date = Изменить дату
 CHANGE-END-DATE = ИЗМЕНИТЬ ДАТУ ОКОНЧАНИЯ
 Change-end-date = Изменить дату окончания
-Change-observations-sort-order = Change observations sort order
+Change-observations-sort-order = Изменить порядок сортировки наблюдений
 Change-project = Смена проекта
-Change-species-sort-order = Change species sort order
+Change-species-sort-order = Изменить порядок сортировки видов
 CHANGE-START-DATE = ИЗМЕНИТЬ ДАТУ НАЧАЛА
 Change-start-date = Изменение даты начала
 Change-taxon = Изменить таксон
@@ -118,6 +127,9 @@ Change-taxon-filter = Изменить фильтр таксона
 Change-user = Сменить пользователя
 Change-zoom = Изменение зума
 CHECK-YOUR-EMAIL = ПРОВЕРЬТЕ ВАШУ ЭЛЕКТРОННУЮ ПОЧТУ!
+Choose-a-date = Choose a date
+Choose-a-date-time = Choose a date & time
+Choose-a-time = Choose a time
 CHOOSE-A-USERNAME = ВЫБЕРИТЕ ИМЯ ПОЛЬЗОВАТЕЛЯ
 Choose-taxon = Выбрать таксон
 Choose-top-taxon = Выберите топ таксона
@@ -129,6 +141,7 @@ Closes-explanation = Завершающее объяснение
 Closes-introduction = Завершает введение
 Closes-withdraw-id-sheet = Закрывает лист "Вывести ID"
 COLLABORATORS = СОТРУДНИКОВ
+Collection-and-Umbrella-Projects = Collection & Umbrella Projects
 Collection-Project = Коллекционный проект
 Combine-Photos = Объединить фотографии
 COMMENT = КОММЕНТАРИЙ
@@ -144,6 +157,7 @@ Connect-with-expert-naturalists = Свяжитесь с экспертами-н�
 Connect-with-other-naturalists = Общайтесь с другими натуралистами и участвуйте в беседах.
 Connection-problem-Please-try-again-later = Проблема с подключением. Пожалуйста, повторите попытку позже.
 CONTACT-SUPPORT = СВЯЗАТЬСЯ СО СЛУЖБОЙ ПОДДЕРЖКИ
+Content-Hidden = Скрытое содержимое
 CONTINUE = ПРОДОЛЖЕНИЕ
 Coordinates-copied-to-clipboard = Координаты скопированы в буфер обмена
 Copy-coordinates = Копировать координаты
@@ -153,7 +167,7 @@ Couldnt-create-comment = Не удалось создать комментари
 Couldnt-create-identification-error = Не удалось создать идентификацию { $error }
 Couldnt-create-identification-unknown-error = Не удалось создать идентификацию, неизвестная ошибка.
 CREATE-AN-ACCOUNT = СОЗДАТЬ АККАУНТ
-Create-observation-with-no-evidence = Create observation with no evidence
+Create-observation-with-no-evidence = Создать наблюдение без материалов
 DATA-QUALITY = КАЧЕСТВО ДАННЫХ
 DATA-QUALITY-ASSESSMENT = ОЦЕНКА КАЧЕСТВА ДАННЫХ
 Data-Quality-Assessment = Оценка качества данных
@@ -177,6 +191,8 @@ Data-quality-assessment-title-needs-id = Это наблюдение Требу�
 Data-quality-assessment-title-research = Это наблюдение достигло исследовательского уровня!
 DATE = ДАТА
 Date = Дата
+Date-Added-Newest-Default = Date Added: Newest (Default)
+Date-Added-Oldest = Date Added: Oldest
 date-format-long = PP
 date-format-month-day = d MMM
 date-format-month-year = МММ гггг
@@ -184,7 +200,9 @@ date-format-short = М/d/yy
 DATE-OBSERVED = ДАТА СОБЛЮДЕНИЯ
 Date-observed = Дата наблюдения
 Date-observed-header-short = Дата, время наблюдения
+Date-Observed-Newest = Date Observed: Newest
 DATE-OBSERVED-NEWEST = НАБЛЮДАЕМАЯ ДАТА - ОТ САМОЙ НОВОЙ К САМОЙ СТАРОЙ
+Date-Observed-Oldest = Date Observed: Oldest
 DATE-OBSERVED-OLDEST = НАБЛЮДАЕМАЯ ДАТА - ОТ САМОЙ СТАРОЙ К САМОЙ НОВОЙ
 Date-Range = Диапазон дат
 DATE-RANGE = ДИАПАЗОН ДАТ
@@ -242,11 +260,11 @@ DISCARD-RECORDING = СБРОСИТЬ ЗАПИСЬ
 DISCARD-SOUND--question = ОТКАЗАТЬСЯ ОТ ЗВУКА?
 DISCARD-X-OBSERVATIONS =
     { $count ->
-        [one] DISCARD OBSERVATION
-       *[other] DISCARD { $count } OBSERVATIONS
+        [one] ОТБРОСЬТЕ НАБЛЮДЕНИЕ
+       *[other] ОТБРОСЬТЕ { $count } НАБЛЮДЕНИЙ
     }
 DISCOVER-NATURE-AROUND-YOU = ИЗУЧИТЕ ПРИРОДУ ВОКРУГ ВАС
-Dismiss-announcement = Dismiss announcement
+Dismiss-announcement = Отклонить объявление
 Do-you-know-what-group-this-is-in = Вы знаете, к какой группе это относится?
 DONATE = Поддержать
 DONATE-TO-INATURALIST = ПОЖЕРТВОВАТЬ INATURALIST
@@ -270,6 +288,8 @@ Enable-location = Указывать местоположение
 Enable-notifications = Включить уведомления
 Endemic = Эндемичный
 Endemic-to-place = Эндемик { $place }
+Enter-a-number = Enter a number
+Enter-a-response = Enter a response
 Error = Ошибка
 ERROR = ОШИБКА
 ERROR-LOADING-DQA = ОШИБКА ЗАГРУЗКИ В DQA
@@ -309,6 +329,8 @@ Filter-by-observed-on-date = Фильтр по наблюдениям, набл�
 Filter-by-uploaded-between-dates = Фильтрация по наблюдениям, загруженным между двумя определенными датами
 Filter-by-uploaded-on-date = Фильтр по наблюдениям, загруженным на определенную дату
 Filters = Фильтры
+Filters-observations-to-anywhere-in-the-world = Filters observations to anywhere in the world.
+Filters-observations-to-your-current-location = Filters observations to your current location.
 Flagged = Помечено
 Flash = Вспышка
 Flip-camera = Поворотная камера
@@ -318,6 +340,7 @@ FOLLOWING-X-PEOPLE =
         [one] НА ВАС ПОДПИСАН { $count } ЧЕЛОВЕК
        *[other] НА ВАС ПОДПИСАНО { $count } ЧЕЛОВЕК
     }
+For-most-other-projects-observations-will-automatically-be-included = For most other projects, observations that meet project requirements will automatically be included in projects.
 Forgot-Password = Забыли пароль
 GEOPRIVACY = ГЕОКОНФИДЕНЦИАЛЬНОСТЬ
 Geoprivacy-status = Геоконфиденциальность: { $status }
@@ -333,25 +356,25 @@ Group-photos-onboarding = Группируйте фотографии в наб�
 HELP = СПРАВКА
 Help-create-Research-Grade-data-used-in-science-and-conservation = Помогите создать данные исследовательского уровня, используемые в науке и охране окружающей среды.
 Help-protect-species = Помощь в защите природы
-Help-us-translate-the-app = Help us translate the app!
+Help-us-translate-the-app = Помогите нам перевести приложение!
 Hide = Скрыть
 Highest = Высший
 HIGHEST-RANK = ВЫСШИЙ РАНГ
 I-agree-to-the-Terms-of-Use = <0>Я согласен с Условиями использования и Политикой конфиденциальности, и я ознакомился с Рекомендациями сообщества (</0><1>обязательное поле</1><0>).</0>
 Iconic-taxon-name = Знаковое название таксона: { $iconicTaxon }
-ID-in-Camera = ID in Camera
+ID-in-Camera = ID в камере
 ID-Suggestions = Подсказки ID
 ID-Withdrawn = Отзыв идентификации
 IDENTIFICATION = ИДЕНТИФИКАЦИЯ
 Identification-options = Варианты идентификации
 IDENTIFICATIONS-WITHOUT-NUMBER =
     { $count ->
-        [one] IDENTIFICATION
-       *[other] IDENTIFICATIONS
+        [one] ИНДЕНТИФИКАЦИЯ
+       *[other] ИНДЕНТИФИКАЦИЙ
     }
 Identifiers = Эксперты
 Identifiers-View = Вид идентификаторов
-IDENTIFY = IDENTIFY
+IDENTIFY = ИДЕНТИФИЦИРОВАТЬ
 Identify-organisms-in-real-time-with-your-camera = Идентифицируйте организмы в режиме реального времени с помощью вашей камеры
 Identify-species-anywhere = Идентифицируйте виды везде
 If-an-account-with-that-email-exists = Если учетная запись с этим адресом электронной почты существует, мы отправили инструкции по сбросу пароля на ваш адрес электронной почты.
@@ -363,22 +386,23 @@ If-you-leave-x-of-your-observations-removed =
     } также будут удалены из проекта.
 If-you-save-this-observation-and-upload-it-to-iNaturalist = Если вы сохраните это наблюдение и загрузите его на iNaturalist, другие люди, возможно, смогут помочь идентифицировать его.
 If-you-want-to-collate-compare-promote = Если вы хотите сопоставить, сравнить или продвигать набор существующих проектов, то вам следует использовать проект Umbrella. Например, в 2018 году в рамках конкурса City Nature Challenge, в котором было собрано более 60 проектов, была создана отличная целевая страница, где каждый мог сравнить и сопоставить наблюдения каждого города. В проекте Umbrella можно использовать как коллекционные, так и традиционные проекты, а в проекте Umbrella можно сопоставить до 500 проектов.
-If-youre-an-experienced-user-try-switching-to-Advanced-Mode = You have uploaded more than 100 observations. Try Advanced Mode for more ways to add and manage observations.
+If-youre-an-experienced-user-try-switching-to-Advanced-Mode = Вы загрузили более 100 наблюдений. Попробуйте расширенный режим, чтобы получить больше возможностей для добавления наблюдений и управления ими.
 If-youre-seeing-this-error = Если вы видите это и находитесь в сети, сотрудники iNat уже уведомлены. Спасибо, что нашли ошибку! Если вы не в сети, сделайте снимок экрана и отправьте нам электронное письмо, когда вернетесь в Интернет.
 IGNORE-LOCATION = ИГНОРИРОВАТЬ МЕСТОПОЛОЖЕНИЕ
 Ignore-notifications = Игнорировать уведомления
 Ignoring-location = Не учитывать местоположение
 Import-Photos-From = Импорт фотографий из
 IMPORT-X-OBSERVATIONS =
-    IMPORT { $count ->
-        [one] 1 OBSERVATION
-       *[other] { $count } OBSERVATIONS
+    ИМПОРТ { $count ->
+        [one] 1 НАБЛЮДЕНИЕ
+       *[other] { $count } НАБЛЮДЕНИЯ
     }
 Improve-suggestions-by-using-your-location = Улучшайте предложения, используя свое местоположение
 IMPROVE-THESE-SUGGESTIONS-BY-USING-YOUR-LOCATION = УЛУЧШИТЕ ЭТИ РЕКОМЕНДАЦИИ, ИСПОЛЬЗУЯ СВОЕ МЕСТОПОЛОЖЕНИЕ
 improving--identification = Улучшающая
 INATURALIST-ACCOUNT-SETTINGS = НАСТРОЙКИ УЧЕТНОЙ ЗАПИСИ INATURALIST
 iNaturalist-AI-Camera = Камера iNaturalist с искусственным интеллектом
+iNaturalist-Blog = iNaturalist Blog
 iNaturalist-can-use-your-location-to-give-you-better-identification-suggestions = iNaturalist может использовать ваше местоположение, чтобы дать вам более точные рекомендации по идентификации. Мы также используем его, чтобы помочь вам найти виды, встречающиеся поблизости. Совместное использование вашего местоположения упрощает сбор полезных данных для науки.
 INATURALIST-COMMUNITY = СООБЩЕСТВО ИНАТУРАЛИСТОВ
 INATURALIST-FORUM = ФОРУМ НАТУРАЛИСТОВ
@@ -424,26 +448,27 @@ JOINED-X-PROJECTS =
     }
 JOURNAL-POSTS-WITHOUT-NUMBER =
     { $count ->
-        [one] JOURNAL POST
-       *[other] JOURNAL POSTS
+        [one] ЗАПИСЬ В ЖУРНАЛЕ
+       *[other] ЗАПИСИ В ЖУРНАЛЕ
     }
 July = Июль
 June = Июнь
 Just-make-sure-the-organism-is-wild = Просто убедитесь, что организм является диким (не домашним животным, животным в зоопарке или садовым растением)
 Last-Active-date = Последний активный: { $date }
 Lat-Lon = { NUMBER($latitude, maximumFractionDigits: 6) }, { NUMBER($longitude, maximumFractionDigits: 6) }
-Lat-Lon-Acc = Lat: { NUMBER($latitude, maximumFractionDigits: 6) }, Lon: { NUMBER($longitude, maximumFractionDigits: 6) }, Acc: { $accuracy }
+Lat-Lon-Acc = Широта: { NUMBER($latitude, maximumFractionDigits: 6) }, Долгота: { NUMBER($longitude, maximumFractionDigits: 6) }, Точность: { $accuracy }
 leading--identification = Ведущая
 Learn-from-people-who-verify-and-refine-your-identifications = Учитесь у людей, которые проверяют и уточняют ваши идентификации.
 Learn-More = Узнать больше
 LEARN-MORE-ABOUT-THIS-GROUP = УЗНАТЬ БОЛЬШЕ ОБ ЭТОЙ ГРУППЕ
 LEARN-MORE-ABOUT-THIS-SPECIES = УЗНАТЬ БОЛЬШЕ ОБ ЭТОМ ВИДЕ
-Least-Observed = Least Observed
+Least-Observed = Наименее наблюдаемый
 LEAVE = ПОКИДАТЬ
 LEAVE-PROJECT = ВЫЙТИ ИЗ ПРОЕКТА
 LEAVE-PROJECT--question = ВЫЙТИ ИЗ ПРОЕКТА?
 LEAVE-US-A-REVIEW = ОСТАВЬТЕ НАМ ОТЗЫВ!
 Lets-reset-your-password = Давайте сбросим ваш пароль.
+Licenses = Лицензии
 Loading-iNaturalists-AI-Camera = Загрузка AI-камеры iNaturalist
 Loads-content-that-requires-an-Internet-connection = Загружает контент, для которого требуется подключение к Интернету
 LOCATION = МЕСТОПОЛОЖЕНИЕ
@@ -455,6 +480,9 @@ LOG-IN-TO-INATURALIST = ВОЙТИ В INATURALIST
 Log-in-to-iNaturalist = Войти в iNaturalist
 LOG-OUT = ВЫЙТИ
 LOG-OUT--question = ВЫХОДИТЬ?
+Looks-like-you-havent-observed-this-yet-time-to-keep-exploring =
+    Looks like you haven't observed this yet.
+    Time to keep exploring!
 Lowest = Низший
 LOWEST-RANK = НИЗШИЙ РАНГ
 MAP = КАРТА
@@ -467,9 +495,10 @@ MEDIA = МЕДИА
 Media-Type = Тип медиафайла
 MEMBERS-WITHOUT-NUMBER =
     { $count ->
-        [one] MEMBER
-       *[other] MEMBERS
+        [one] УЧАСТНИК
+       *[other] УЧАСТНИКИ
     }
+Membership-in-this-project-is-by-invitation-only = Участие в этом проекте возможно только по приглашению. Если Вы хотите присоединиться, пожалуйста, свяжитесь с одним из кураторов и запросите приглашение.
 Menu = Меню
 Missing-Date = Отсутствует дата
 MISSING-EVIDENCE = НЕДОСТАЮЩИЕ ДОКАЗАТЕЛЬСТВА
@@ -480,7 +509,7 @@ More = Ещё
 More-info = Статьи по теме
 MOST-FAVED = САМЫЕ ЛЮБИМЫЕ
 Most-faved = Самые любимые
-Most-Observed-Default = Most Observed (Default)
+Most-Observed-Default = Самые наблюдаемые (по умолчанию)
 MY-CONTENT--notifications = МОЙ КОНТЕНТ
 My-Observations = Мои наблюдения
 My-Observations--bottom-tab = Я
@@ -490,8 +519,8 @@ Navigates-to-AI-camera = Переход к камере с искусствен�
 Navigates-to-bulk-importer = Переход к оптовому импортеру
 Navigates-to-camera = Переход к камере
 Navigates-to-explore = Навигация для исследования
-Navigates-to-log-in-screen = Navigates to log in screen
-Navigates-to-main-menu = Navigates to main menu.
+Navigates-to-log-in-screen = Переходит к экрану входа в систему
+Navigates-to-main-menu = Переход к главному меню
 Navigates-to-notifications = Переход к уведомлениям
 Navigates-to-observation-details = Переход на экран сведений о наблюдении
 Navigates-to-observation-edit-screen = Перейдите на экран редактирования наблюдения
@@ -547,12 +576,16 @@ Observation-options = Варианты наблюдения
 OBSERVATION-WAS-DELETED = ЗАМЕЧАНИЕ БЫЛО УДАЛЕНО
 Observation-with-no-evidence = Наблюдение без доказательств
 Observations = Наблюдения
+Observations-added-least-recently-appear-first = Observations added least recently appear first
+Observations-added-recently-appear-first = Observations added recently appear first
 Observations-need-location-date--warning = Чтобы учёные могли использовать наблюдения iNaturalist, в этих наблюдениях должны быть указаны местоположение и дата,  Пожалуйста, проверьте наблюдения с помощью этого значка перед загрузкой.
 Observations-View = Просмотр наблюдений
+Observations-with-the-most-recent-date-appear-first = Observations with the most recent date appear first
+Observations-with-the-oldest-date-appear-first = Observations with the oldest date appear first
 OBSERVATIONS-WITHOUT-NUMBER =
     { $count ->
-        [one] OBSERVATION
-       *[other] OBSERVATIONS
+        [one] НАБЛЮДЕНИЕ
+       *[other] НАБЛЮДЕНИЯ
     }
 OBSERVE-ORGANISMS = НАБЛЮДАЙТЕ ЗА ОРГАНИЗМАМИ
 OBSERVED-AT--label = НАБЛЮДАЛОСЬ В
@@ -573,6 +606,7 @@ Opens-add-comment-form = Открывает форму добавления ко
 Opens-AI-camera = Открывает AI камеру.
 Opens-edit-comment-form = Открывает форму редактирования комментария.
 Opens-location-permission-prompt = Открывает запрос на доступ к местоположению
+Opens-search-interface = Opens search interface.
 OR-SIGN-IN-WITH = ИЛИ ВОЙДИТЕ ЧЕРЕЗ
 Or-you-can-try-to-get-a-clearer-photo-by-zooming-in-getting-closer = Вы можете попытаться получить более четкую фотографию, увеличив масштаб, приблизившись или попробовав другой ракурс.
 Organism-is-captive = Организм находится в неволе
@@ -592,6 +626,8 @@ Please-allow-Microphone-Access = Пожалуйста, разрешите дос
 Please-choose-a-different-password = Пожалуйста, выберите другой пароль.
 Please-Grant-Permission = Пожалуйста, дайте разрешение
 PLEASE-LOG-IN = ПОЖАЛУЙСТА, АВТОРИЗУЙТЕСЬ
+Please-log-in = Please log in
+Please-log-in-again = Пожалуйста, войдите в систему ещё раз. Иногда нам нужно обновлять Ваш сеанс, чтобы очистить кэшированные данные и убедиться, что приложение работает наилучшим образом.
 Please-make-sure-your-password-is-at-least-6-characters = Пожалуйста, убедитесь, что ваш пароль содержит как минимум 6 символов.
 Please-try-again-when-you-are-connected-to-the-internet = Повторите попытку, когда вы подключены к Интернету.
 Please-try-again-when-you-are-online = Пожалуйста, повторите попытку, когда вы находитесь в сети!
@@ -711,6 +747,7 @@ Remove-user-filter = Удалить пользовательский фильт�
 Removes-this-observations-taxon = Удаляет таксон этого наблюдения
 Removes-your-vote-of-agreement = Удаляет ваш голос согласия
 Removes-your-vote-of-disagreement = Удаляет ваш голос несогласия
+Required = Required
 Research-Grade--quality-grade = Исследовательский статус
 RESEARCH-GRADE--quality-grade = ИССЛЕДОВАТЕЛЬСКИЙ УРОВЕНЬ
 Research-Grade-Status = Исследовательский уровень
@@ -737,27 +774,33 @@ Scientific-Name = Научное название
 Scientific-Name-Common-Name = Научное название (общее название)
 SEARCH = ИСКАТЬ
 Search = Поиск
+SEARCH--button = SEARCH
+Search-for-a-location = Search for a location
 Search-for-a-project = Поиск проекта
 SEARCH-FOR-A-TAXON = ПОИСК ТАКСОНА
 Search-for-a-taxon = Поиск таксона
+Search-for-species-user-or-project = Search for species, user, or project
 SEARCH-LOCATION = ПОИСК МЕСТОПОЛОЖЕНИЯ
 SEARCH-PROJECTS = ПОИСК ПРОЕКТОВ
 Search-suggestions-with-location = Варианты поиска с указанием местоположения
 Search-suggestions-without-location = Варианты поиска без местоположения
 SEARCH-TAXA = ПОИСК ТАКСОНОВ
 SEARCH-USERS = ПОИСК ПОЛЬЗОВАТЕЛЕЙ
+See-journal-posts = Смотрите записи в журнале
 See-observations-by-this-user-in-Explore = Смотрите наблюдения этого пользователя в разделе «Обзор»
 See-observations-of-this-taxon-in-explore = Смотрите наблюдения за этим таксоном в исследовании
 See-project-members = Посмотреть список участников проекта
 See-species-observed-by-this-user-in-Explore = Посмотрите виды, наблюдаемые этим пользователем, в разделе Обзор
 Select-a-date-and-time-for-observation = Выберите дату и время для наблюдения
+Select-a-response = Select a response
+Select-a-species = Select a species
 Select-captive-or-cultivated-status = Выберите статус «в неволе» или «культивированный»
 Select-geoprivacy-status = Выберите статус геоконфиденциальности
 Select-or-drag-media = Выбор или перетаскивание медиафайлов
 Select-photo = Выбрать фотографию
 SELECT-THIS-TAXON = ВЫБЕРИТЕ ЭТОТ ТАКСОН
 Select-user = Выберите пользователя
-Selects-iconic-taxon-X-for-identification = Выбор знакового таксона { $iconicTaxon } для идентификации.
+Selects-iconic-taxon-X = Selects iconic taxon { $iconicTaxon }.
 Separate-Photos = Отдельные фотографии
 September = Сентябрь
 SETTINGS = ПАРАМЕТРЫ
@@ -781,7 +824,8 @@ Sorry-this-observation-was-deleted = Извините, это наблюдени
 Sorry-we-dont-know-how-to-open-that-URL = Извините, мы не знаем, как открыть этот URL: { $url }
 SORT-BY = СОРТИРОВАТЬ ПО
 Sort-by = Сортировать по
-SORT-SPECIES = SORT SPECIES
+SORT-OBSERVATIONS = SORT OBSERVATIONS
+SORT-SPECIES = СОРТИРОВАТЬ ВИДЫ
 sound-playback-separator = /
 Sound-recorder = Звукозапись
 sound-recorder-help-A-recording-of = Запись продолжительностью 5-15 секунд лучше всего поможет идентификаторам.
@@ -795,20 +839,21 @@ sound-recorder-help-Try-to-isolate = Постарайтесь изолирова
 Sounds = Звуки
 Source-List = <0>(Список источников: </0><1>{ $source }</1><0>)</0>
 Species = Видов
+Species-I-havent-observed = Species I haven't observed
 Species-View = Видовой вид
-Species-with-the-least-observations-appear-first = Species with the least observations appear first
-Species-with-the-most-observations-appear-first = Species with the most observations appear first
+Species-with-the-least-observations-appear-first = Виды с наименьшим количеством наблюдений появляются первыми
+Species-with-the-most-observations-appear-first = Виды с наибольшим количеством наблюдений появляются первыми
 SPECIES-WITHOUT-NUMBER =
     { $count ->
-        [one] SPECIES
-       *[other] SPECIES
+        [one] ВИД
+       *[other] ВИДЫ
     }
 Standard--map-type = Стандартный
 Start-must-be-before-end = Дата начала должна быть раньше даты окончания.
 Start-upload = Начать загрузку
 Starts-recording-sound = Начинает запись звука
 Stay-on-this-screen = Оставайтесь на этом экране, пока загружается ваше местоположение.
-Still-loading = Still loading...
+Still-loading = Всё ещё загружается...
 Still-need-help = Все еще нужна помощь? Вы можете отправить запрос в службу поддержки здесь.
 Stop-upload = Остановить загрузку
 Stop-verb = Остановить
@@ -821,8 +866,8 @@ Switches-to-tab = Переключается на { $tab } вешалка.
 Sync-observations = Синхронные наблюдения
 Syncing = Синхронизация...
 Take-photo = Сделать фото
-Take-photos = Take photos
-Tap-here-to-switch-to-Advanced-Mode = Tap here to switch to Advanced Mode
+Take-photos = Сфотографировать
+Tap-here-to-switch-to-Advanced-Mode = Нажмите здесь, чтобы переключиться в расширенный режим
 Taxa = Таксоны
 TAXON = ТАКСОН
 TAXON-NAMES-DISPLAY = ОТОБРАЖЕНИЕ НАЗВАНИЙ ТАКСОНОВ
@@ -843,7 +888,9 @@ The-iNaturalist-community-will-help-verify-and-refine-identifications = Сооб
 The-iNaturalist-Network = Сеть iNaturalist представляет собой коллекцию локализованных веб-сайтов, которые полностью связаны с глобальным сообществом iNaturalist. Сайты сети поддерживаются местными учреждениями, которые способствуют местному использованию и облегчают использование данных iNaturalist на благо местного биоразнообразия.
 The-location-will-not-be-visible-to-others = Местоположение не будет видно другим, что может привести к  невозможности идентификации наблюдения.
 The-models-that-suggest-species = Модели, предполагающие виды на основе визуального сходства и местоположения, были созданы отчасти благодаря сотрудничеству с Сарой Бири, Томом Бруксом, Элайджей Коулом, Кристианом Ланге, Ойсином Мак Аодой, Пьетро Пероной и Грантом Ван Хорном.
-There-was-an-error-that-might-be-fixed-by-logging-in-again = Произошла ошибка, которая может быть исправлена путем повторного входа.
+This-comment-was-hidden-for-violating-community-guidelines-or-terms = Этот комментарий был скрыт из-за нарушения Правил сообщества или Условий использования.
+This-identification-was-hidden-for-violating-community-guidelines-or-terms = Эта идентификация была скрыта из-за нарушения Правил сообщества или Условий использования.
+This-image-was-hidden-for-violating-community-guidelines-or-terms = Эта фотография была скрыта из-за нарушения правил сообщества или Условий использования.
 This-is-a-wild-organism = Это дикий организм, и он не был помещен в это место человеком.
 This-is-how-taxon-names-will-be-displayed = Вот как все названия таксонов будут отображаться в iNaturalist:
 This-is-your-identification-other-people-may-help-confirm-it = Это ваша идентификация. Другие пользователи могут помочь, подтверждая её!
@@ -856,15 +903,19 @@ This-observation-needs-more-identifications = Это наблюдение тре
 This-observation-needs-more-identifications-to-become-research-grade = Для получения статуса "исследовательский" это наблюдение должно получить больше идентификаций.
 This-observer-has-opted-out-of-the-Community-Taxon = Этот наблюдатель отказался от Таксона Сообщества
 This-organism-was-placed-by-humans = Этот организм был помещен в это место человеком. Это относится к таким вещам, как садовые растения, домашние животные и животные в зоопарке.
-This-user-has-no-followers = This user has no followers.
-This-user-has-not-joined-any-projects = This user has not joined any projects.
-This-user-is-not-following-anyone = This user is not following anyone.
+This-sound-was-hidden-for-violating-community-guidelines-or-terms = Этот звук был скрыт из-за нарушения правил сообщества или Условий использования.
+This-user-has-no-followers = У данного пользователя нет подписчиков.
+This-user-has-not-joined-any-projects = Этот пользователь не присоединился ни к одному проекту.
+This-user-is-not-following-anyone = Этот пользователь ни на кого не подписан.
+To-add-to-this-project-all-required-fields-must-be-filled = To add to this project, all required fields must be filled
 To-sync-your-observations-to-iNaturalist = Чтобы синхронизировать свои наблюдения с iNaturalist, войдите в систему.
 To-view-nearby-organisms-please-enable-location = Чтобы увидеть близлежащие организмы, включите функцию «Местоположение».
 To-view-nearby-projects-please-enable-location = Чтобы просмотреть ближайшие проекты, пожалуйста, включите местоположение.
+To-view-this-observations-Collection-and-Umbrella-Projects = To view this observation’s Collection and Umbrella Projects, go to its observation page once it’s uploaded.
 Toggle-map-type = Переключить тип карты
 TOP-ID-SUGGESTION = ЛУЧШИЕ ВАРИАНТЫ ID
 Traditional-Project = Традиционный проект
+Traditional-Projects = Traditional Projects
 Umbrella-Project = Зонтичный проект
 UNFOLLOW = ОТПИСАТЬСЯ
 UNFOLLOW-USER = ОТПИСАТЬСЯ ОТ ПОЛЬЗОВАТЕЛЯ?
@@ -873,25 +924,26 @@ Unknown--taxon = Неизвестно
 Unknown--user = Неизвестно
 Unknown-error = Неизвестная ошибка
 Unknown-organism = Неизвестный организм
+Unobserved = Unobserved
 Unreviewed-observations-only = Только непроверенные наблюдения
 Upload-Complete = Загрузка завершена
 Upload-in-progress = Выполняется загрузка
 UPLOAD-NOW = ЗАГРУЗИТЬ СЕЙЧАС
-Upload-photos = Upload photos
+Upload-photos = Загрузить фото
 Upload-Progress = Закачать { $uploadProgress } процент выполнения
 UPLOAD-TO-INATURALIST = ЗАГРУЗИТЬ В INATURALIST
 Upload-x-observations =
-    Upload { $count ->
-        [one] 1 observation
-       *[other] { $count } observations
+    Загрузить { $count ->
+        [one] 1 наблюдение
+       *[other] { $count } наблюдения
     }
 Upload-your-observations-to-contribute-data-to-help-save-species = Загрузите ваши наблюдения, чтобы помочь сохранить виды.
 Uploaded-via-application = Загружено через: { $application }
 Uploading-x-of-y = Загрузки { $currentUploadCount } из { $total }
 Uploading-x-of-y-observations =
     { $total ->
-        [one] Uploading { $currentUploadCount } observation
-       *[other] Uploading { $currentUploadCount } of { $total } observations
+        [one] наблюдение, загруженное с помощью { $currentUploadCount }
+       *[other] наблюдение, загрузка { $currentUploadCount } из { $total } наблюдений
     }
 Use-iNaturalist-to-identify-any-living-thing = Используйте iNaturalist для идентификации любого живого существа
 USE-LOCATION = ИСПОЛЬЗОВАТЬ МЕСТОПОЛОЖЕНИЕ
@@ -941,8 +993,8 @@ Would-you-like-to-discard-your-current-recording-and-start-over = Хотели �
 Would-you-like-to-suggest-the-following-identification = Вы хотели бы предложить следующую идентификацию?
 x-comments =
     { $count ->
-        [one] { $count } comment
-       *[other] { $count } comments
+        [one] { $count } комментарий
+       *[other] { $count } комментария
     }
 x-failed =
     { $count ->
@@ -956,18 +1008,23 @@ X-FOLLOWERS =
     }
 X-Identifications =
     { $count ->
-        [one] { $count } Identification
-       *[other] { $count } Identifications
+        [one] { $count } идентификация
+       *[other] { $count } идентификаций
     }
 x-identifications =
     { $count ->
-        [one] { $count } identification
-       *[other] { $count } identifications
+        [one] { $count } идентификация
+       *[other] { $count } идентификаций
     }
 X-Identifiers =
     { $count ->
-        [one] { $count } Identifier
-       *[other] { $count } Identifiers
+        [one] { $count } идентификатор
+       *[other] { $count } идентификаторов
+    }
+X-JOURNAL_POSTS =
+    { $count ->
+        [one] { $count } ЗАПИСЬ В ЖУРНАЛЕ
+       *[other] { $count } ЗАПИСЕЙ В ЖУРНАЛЕ
     }
 X-MEMBERS =
     { $count ->
@@ -976,8 +1033,8 @@ X-MEMBERS =
     }
 X-Observations =
     { $count ->
-        [one] 1 Observation
-       *[other] { $count } Observations
+        [one] 1 наблюдение
+       *[other] { $count } наблюдений
     }
 X-OBSERVATIONS--below-number =
     { $count ->
@@ -986,18 +1043,18 @@ X-OBSERVATIONS--below-number =
     }
 X-observations-deleted =
     { $count ->
-        [one] 1 observation deleted
-       *[other] { $count } observations deleted
+        [one] удалено 1 наблюдение
+       *[other] { $count } наблюдения удалены
     }
 X-observations-uploaded =
     { $count ->
-        [one] 1 observation uploaded
-       *[other] { $count } observations uploaded
+        [one] загружено 1 наблюдение
+       *[other] { $count } загруженные наблюдения
     }
 X-Observers =
     { $count ->
-        [one] { $count } Observer
-       *[other] { $count } Observers
+        [one] { $count } наблюдатель
+       *[other] { $count } наблюдателей
     }
 X-of-Y =
     { $x ->
@@ -1011,24 +1068,24 @@ X-percent = { $count }%
 X-percent-confidence = { $count }% доверия
 X-PHOTOS =
     { $photoCount ->
-        [one] 1 PHOTO
-       *[other] { $photoCount } PHOTOS
+        [one] 1 ФОТОГРАФИЯ
+       *[other] { $photoCount } ФОТОГРАФИЙ
     }
 X-PHOTOS-X-OBSERVATIONS =
     { $photoCount ->
-        [one] 1 PHOTO
-       *[other] { $photoCount } PHOTOS
+        [one] 1 ФОТОГРАФИЯ
+       *[other] { $photoCount } ФОТОГРАФИИ
     }, { $observationCount ->
-        [one] 1 OBSERVATION
-       *[other] { $observationCount } OBSERVATIONS
+        [one] 1 НАБЛЮДЕНИЕ
+       *[other] { $observationCount } НАБЛЮДЕНИЙ
     }
 X-PHOTOS-Y-SOUNDS =
     { $photoCount ->
-        [one] 1 PHOTO
-       *[other] { $photoCount } PHOTOS
+        [one] 1 ФОТОГРАФИЯ
+       *[other] { $photoCount } ФОТОГРАФИИ
     }, { $soundCount ->
-        [one] 1 SOUND
-       *[other] { $soundCount } SOUNDS
+        [one] 1 ЗВУК
+       *[other] { $soundCount } ЗВУКИ
     }
 X-PROJECTS =
     { $projectCount ->
@@ -1079,15 +1136,18 @@ You-can-add-up-to-20-media = Вы можете добавлять до 20 фот
 You-can-also-check-out-merchandise = Вы также можете посмотреть товары для iNaturalist и Seek в нашем магазине (ниже)!
 You-can-click-join-on-the-project-page = Вы можете нажать "присоединиться" на странице проекта.
 You-can-find-answers-on-our-help-page = Ответы на вопросы можно найти на нашей страничке помощи.
+You-can-manually-add-observations-to-Traditional-Projects-you-have-joined = You can manually add observations to Traditional Projects you have joined.
 You-can-now-upload-your-observations-to-iNaturalist-and-contribute = Теперь вы можете загрузить свои наблюдения в iNaturalist и внести вклад в глобальное исследование биоразнообразия.
 You-can-only-add-20-photos-per-observation = Вы можете добавлять только 20 фото в одно наблюдение
 You-can-still-share-the-file = Вы можете поделиться файлом с другим приложением. Если вы можете отправить его по электронной почте, пожалуйста, отправьте его на { $email }
 You-can-upload-this-observation-to-our-community = Вы можете загрузить это наблюдение в наше сообщество, чтобы получить идентификацию от реального человека и помочь нашему ИИ улучшить свои идентификационные данные в будущем.
+You-cant-add-or-remove-observations-from-collection-and-umbrella-projects = You can’t add or remove observations from collection and umbrella projects.
 You-changed-filters-will-be-discarded = Вы изменили фильтры, но они не были применены к результатам поиска по запросу.
-You-have-no-notifications-get-started-by-creating-your-own-observations = You have no notifications! Get started by creating your own observations.
-You-have-no-notifications-you-will-see-updates-to-obs-you-have-left-IDs-or-comments-on = You have no notifications! You will see updates to observations you have left IDs or comments on here.
+You-have-no-notifications-get-started-by-creating-your-own-observations = У вас нет уведомлений! Начните с создания собственных наблюдений.
+You-have-no-notifications-you-will-see-updates-to-obs-you-have-left-IDs-or-comments-on = Вы не получаете уведомлений! Вы увидите обновления по наблюдениям, к которым Вы оставили идентификаторы или комментарии здесь.
 You-have-opted-out-of-the-Community-Taxon = Вы отказались от таксона сообщества
 You-havent-joined-any-projects-yet = Вы еще не присоединились ни к каким проектам.
+You-havent-joined-any-Traditional-Projects-yet = You haven’t joined any Traditional Projects yet!
 You-havent-observed-any-species-yet = Вы ещё не наблюдали никакие виды.
 You-likely-observed-a-species-in-this-group = Вероятно, вы наблюдали вид из этой группы.
 You-likely-observed-this-species = Вы, вероятно, наблюдали этот вид
@@ -1097,6 +1157,7 @@ You-may-notice-changes-to-how-things-look-and-flow = Вы можете заме�
 You-must-install-Google-Play-Services-to-sign-in-with-Google = Вы должны инсталлировать сервисы Google Play, чтобы войти в Google
 You-need-an-Internet-connection-to-do-that = Для этого необходимо подключение к Интернету.
 You-need-log-in-to-do-that = Чтобы сделать это, авторизуйтесь
+You-need-to-be-logged-in-to-add-observations-to-projects = You need to be logged in to add observations to projects.
 You-observed-a-species-in-this-group = Вы наблюдали вид, относящийся к этой группе
 You-observed-this-species = Вы наблюдали этот вид
 You-will-see-notifications = Как только войдете в систему и загрузите наблюдения, вы увидите здесь уведомления .

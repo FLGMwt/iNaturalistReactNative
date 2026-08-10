@@ -1,15 +1,15 @@
 import { useNavigation, useRoute } from "@react-navigation/native";
-import type { ApiProject } from "api/types";
-import { fetchUserProjects } from "api/users";
+import { PROJECT_SUMMARY_FIELDS } from "api/fields";
+import type { ApiProjectSummary, ApiProjectSummaryWithPOF } from "api/types";
+import fetchUserProjects from "api/usersTyped";
 import {
   ActivityIndicator,
   Body1,
-  ViewWrapper,
 } from "components/SharedComponents";
+import { ScreenShell } from "components/SharedComponents/ViewWrapper";
 import { View } from "components/styledComponents";
 import type { TabStackScreenProps } from "navigation/types";
 import React, { useEffect, useMemo } from "react";
-import Observation from "realmModels/Observation";
 import {
   useAuthenticatedQuery,
   useRemoteObservation,
@@ -37,18 +37,20 @@ const ProjectListContainer = ( ) => {
   ) || [];
   const observationProjects = traditionalProjects.concat( nonTraditionalProjects );
 
-  const { data: userProjects, isLoading: userProjectsLoading } = useAuthenticatedQuery(
+  const { data, isLoading: userProjectsLoading } = useAuthenticatedQuery(
     ["fetchUserProjects", userId],
-    optsWithAuth => fetchUserProjects(
+    optsWithAuth => fetchUserProjects<ApiProjectSummary | ApiProjectSummaryWithPOF>(
       {
-        id: userId,
+        id: userId as number,
         per_page: 200,
-        fields: Observation.PROJECT_FIELDS,
+        fields: PROJECT_SUMMARY_FIELDS,
       },
       optsWithAuth,
     ),
     { enabled: !!userId },
   );
+
+  const { results: userProjects } = data || {};
 
   const headerOptions = useMemo( ( ) => {
     if ( observationUuid ) {
@@ -67,7 +69,7 @@ const ProjectListContainer = ( ) => {
     };
   }, [observationUuid, remoteObservation, userLogin, userProjects, t] );
 
-  const projects: ApiProject[] = observationUuid
+  const projects: ApiProjectSummary[] = observationUuid
     ? observationProjects
     : ( userProjects ?? [] );
 
@@ -83,14 +85,14 @@ const ProjectListContainer = ( ) => {
 
   if ( isLoading ) {
     return (
-      <ViewWrapper>
+      <ScreenShell>
         <ActivityIndicator size={50} />
-      </ViewWrapper>
+      </ScreenShell>
     );
   }
 
   return (
-    <ViewWrapper useTopInset={false}>
+    <ScreenShell>
       <View className="border-b border-lightGray mt-5" />
       <ProjectList
         projects={projects}
@@ -102,7 +104,7 @@ const ProjectListContainer = ( ) => {
           </View>
         )}
       />
-    </ViewWrapper>
+    </ScreenShell>
   );
 };
 

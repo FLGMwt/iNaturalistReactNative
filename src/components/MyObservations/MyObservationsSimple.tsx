@@ -1,8 +1,10 @@
+import { refresh } from "@react-native-community/netinfo";
 import { useNavigation, useRoute } from "@react-navigation/native";
 import type { FlashListRef } from "@shopify/flash-list";
+import type { ApiTaxon } from "api/types";
+import type { ViewOption } from "components/Explore/ObservationsViewBar";
 import ObservationsViewBar from "components/Explore/ObservationsViewBar";
 import ObservationsFlashList from "components/ObservationsFlashList/ObservationsFlashList";
-import ObsGridItem from "components/ObservationsFlashList/ObsGridItem";
 import {
   AccountCreationCard,
   FiftyObservationCard,
@@ -20,26 +22,47 @@ import {
 } from "components/SharedComponents";
 import SortButton from "components/SharedComponents/Buttons/SortButton";
 import CustomFlashList from "components/SharedComponents/FlashList/CustomFlashList";
+import { ObservationsStatTab, SpeciesStatTab } from "components/SharedComponents/StatTab";
 import { View } from "components/styledComponents";
+import {
+  MY_OBSERVATIONS_ACTION,
+  useMyObservations,
+} from "providers/MyObservationsContext";
 import React, { useCallback, useMemo } from "react";
 import { Alert } from "react-native";
 import Photo from "realmModels/Photo";
 import type {
   RealmObservation,
+  RealmTaxon,
   RealmUser,
 } from "realmModels/types";
+import type { OBSERVATIONS_SORT } from "sharedHelpers/observationsSort";
+import {
+  OBSERVATIONS_SORT_OPTIONS,
+  useObservationsSortLabels,
+} from "sharedHelpers/observationsSort";
+import type { SPECIES_SORT } from "sharedHelpers/speciesSort";
+import {
+  MY_OBSERVATIONS_SPECIES_SORT_OPTIONS,
+  useSpeciesSortLabels,
+} from "sharedHelpers/speciesSort";
 import { accessibleTaxonName } from "sharedHelpers/taxon";
 import { useGridLayout, useLayoutPrefs, useTranslation } from "sharedHooks";
+import useFeatureFlag from "sharedHooks/useFeatureFlag";
+import { FeatureFlag } from "stores/createFeatureFlagSlice";
 import colors from "styles/tailwindColors";
 import type { SpeciesCount } from "types/sorting";
 
-import { SPECIES_SORT_BY } from "../../types/sorting";
 import LoginSheet from "./LoginSheet";
-import { ACTIVE_SHEET } from "./MyObservationsContainer";
+import MyObservationsGroupedByIconicTaxaView from "./MyObservationsGroupedByIconicTaxaView";
+import MyObservationsMapView from "./MyObservationsMapView";
+import { ACTIVE_SHEET } from "./MyObservationsResults";
 import MyObservationsSimpleHeader from "./MyObservationsSimpleHeader";
+import PivotCardObsGridItem from "./PivotCardObsGridItem";
+import SearchedTaxonBanner from "./Search/SearchedTaxonBanner";
+import SearchEmptyState from "./Search/SearchEmptyState";
 import SimpleHeader from "./SimpleHeader";
 import SimpleTaxonGridItem from "./SimpleTaxonGridItem";
-import StatTab from "./StatTab";
 
 interface Props {
   activeTab: string;
@@ -47,27 +70,33 @@ interface Props {
   fetchFromLastObservation: ( id: number ) => void;
   handleIndividualUploadPress: ( uuid: string ) => void;
   handlePullToRefresh: ( ) => void;
-  handleSyncButtonPress: ( _p: { unuploadedObsMissingBasicsIDs: string[] } ) => void;
+  handleSyncButtonPress: ( ) => void;
   isConnected: boolean;
   isFetchingNextPage: boolean;
-  layout: "list" | "grid";
+  layout: ViewOption;
   listRef?: React.RefObject<FlashListRef<RealmObservation> | null>;
   taxaListRef?: React.RefObject<FlashListRef<SpeciesCount> | null>;
   numTotalObservations?: number;
   numTotalTaxa?: number;
   numUnuploadedObservations: number;
-  observations: RealmObservation[];
+  numObsMissingBasics: number;
+  observationIds: { uuid: string }[];
+  observationsSortOptionId: OBSERVATIONS_SORT;
   onEndReached: ( ) => void;
   onListLayout?: ( ) => void;
   onScroll?: ( ) => void;
   openSheet: ACTIVE_SHEET;
   setActiveTab: ( newTab: string ) => void;
+  setObservationsSortOptionId: ( value: OBSERVATIONS_SORT ) => void;
   setOpenSheet: ( value: ACTIVE_SHEET ) => void;
-  setSpeciesSortOptionId: React.Dispatch<React.SetStateAction<SPECIES_SORT_BY>>;
+  setSpeciesSortOptionId: ( value: SPECIES_SORT ) => void;
   showNoResults: boolean;
-  speciesSortOptionId: SPECIES_SORT_BY;
+  showSearchEmptyState: boolean;
+  showSearchOfflineNotice: boolean;
+  showSpeciesSearchEmptyState: boolean;
+  speciesSortOptionId: SPECIES_SORT;
   taxa?: SpeciesCount[];
-  toggleLayout: ( ) => void;
+  updateObservationsView: ( value: string ) => void;
   fetchMoreTaxa: ( ) => void;
   isFetchingTaxa?: boolean;
   justFinishedSignup: boolean;
@@ -79,6 +108,18 @@ interface TaxaFlashListRenderItemProps {
   // I'm pretty sure this is some kind of bug ~~~~kueda 20250108
   // eslint-disable-next-line react/no-unused-prop-types
   item: SpeciesCount;
+}
+
+interface TaxaSortOption {
+  label: string;
+  text?: string;
+  value: SPECIES_SORT;
+}
+
+interface ObservationsSortOption {
+  label: string;
+  text?: string;
+  value: OBSERVATIONS_SORT;
 }
 
 export const OBSERVATIONS_TAB = "observations";
@@ -99,18 +140,24 @@ const MyObservationsSimple = ( {
   taxaListRef,
   numTotalTaxa,
   numUnuploadedObservations,
-  observations,
+  numObsMissingBasics: numUnuploadedObsMissingBasics,
+  observationIds,
+  observationsSortOptionId,
   onEndReached,
   onListLayout,
   onScroll,
   openSheet,
   setActiveTab,
+  setObservationsSortOptionId,
   setOpenSheet,
   setSpeciesSortOptionId,
   showNoResults,
+  showSearchEmptyState,
+  showSearchOfflineNotice,
+  showSpeciesSearchEmptyState,
   speciesSortOptionId,
   taxa,
-  toggleLayout,
+  updateObservationsView,
   fetchMoreTaxa,
   isFetchingTaxa,
   justFinishedSignup,
@@ -119,6 +166,32 @@ const MyObservationsSimple = ( {
 }: Props ) => {
   const { isDefaultMode } = useLayoutPrefs( );
   const { t } = useTranslation( );
+  const { dispatch } = useMyObservations( );
+  const searchMyObservationsEnabled = useFeatureFlag(
+    FeatureFlag.SearchMyObservationsEnabled,
+  );
+  // For now, searching from the species tab requires a signed-in user. for logged-out
+  // users there's no server-side taxon search to run, since all their obs are local,
+  // so tapping a card will continue to navigate to TaxonDetails.
+  const canSearchFromSpeciesTab = searchMyObservationsEnabled && !!currentUser;
+  const sortMyObservationsEnabled = useFeatureFlag(
+    FeatureFlag.SortMyObservationsEnabled,
+  );
+  const myObservationsMapViewEnabled = useFeatureFlag(
+    FeatureFlag.MyObservationsMapViewEnabled,
+  );
+  const myObservationsSmallGridViewEnabled = useFeatureFlag(
+    FeatureFlag.MyObservationsSmallGridViewEnabled,
+  );
+  const viewOptions: ViewOption[] = ["grid", "list"];
+  if ( myObservationsSmallGridViewEnabled && currentUser ) {
+    viewOptions.push( "smallGrid" );
+  }
+  if ( myObservationsMapViewEnabled && currentUser ) {
+    viewOptions.push( "map" );
+  }
+  const speciesSortLabels = useSpeciesSortLabels( );
+  const observationsSortLabels = useObservationsSortLabels( );
   const navigation = useNavigation( );
   const route = useRoute( );
   const {
@@ -131,18 +204,31 @@ const MyObservationsSimple = ( {
     paddingTop: 10,
   } ), [flashListStyle] );
 
-  const taxaSortOptions = {
-    [SPECIES_SORT_BY.COUNT_DESC]: {
-      value: SPECIES_SORT_BY.COUNT_DESC,
-      label: t( "Most-Observed-Default" ),
-      text: t( "Species-with-the-most-observations-appear-first" ),
+  const taxaSortOptions = MY_OBSERVATIONS_SPECIES_SORT_OPTIONS.reduce(
+    ( acc, sortBy ) => {
+      const { label, text } = speciesSortLabels[sortBy];
+      acc[sortBy] = {
+        label,
+        text,
+        value: sortBy,
+      };
+      return acc;
     },
-    [SPECIES_SORT_BY.COUNT_ASC]: {
-      value: SPECIES_SORT_BY.COUNT_ASC,
-      label: t( "Least-Observed" ),
-      text: t( "Species-with-the-least-observations-appear-first" ),
+    {} as Record<SPECIES_SORT, TaxaSortOption>,
+  );
+
+  const observationsSortOptions = OBSERVATIONS_SORT_OPTIONS.reduce(
+    ( acc, sortBy ) => {
+      const { label, text } = observationsSortLabels[sortBy];
+      acc[sortBy] = {
+        label,
+        text,
+        value: sortBy,
+      };
+      return acc;
     },
-  };
+    {} as Record<OBSERVATIONS_SORT, ObservationsSortOption>,
+  );
 
   const renderTaxaItem = useCallback( ( { item: speciesCount }: TaxaFlashListRenderItemProps ) => {
     const taxonId = speciesCount.taxon.id;
@@ -155,6 +241,31 @@ const MyObservationsSimple = ( {
         params: { id: taxonId },
       } )
     );
+
+    const searchThisTaxon = ( ) => {
+      // fetchSpeciesCounts (logged in path) returns ApiTaxon-shaped (snake_case) taxa;
+      // the logged-out path returns real RealmTaxon (camelCase) objects.
+      // SpeciesCount.taxon is only typed as RealmTaxon, so narrow between both
+      // shapes the same way SearchMyObservationsTaxon.tsx does.
+      const taxon = speciesCount.taxon as ApiTaxon | RealmTaxon;
+      const isRealmTaxon = "isValid" in taxon;
+      const preferredCommonName = isRealmTaxon
+        ? taxon.preferredCommonName
+        : taxon.preferred_common_name;
+      const photo = isRealmTaxon
+        ? taxon.defaultPhoto
+        : taxon.default_photo;
+      dispatch( {
+        type: MY_OBSERVATIONS_ACTION.SET_TAXON_SEARCH,
+        searchTaxon: {
+          id: taxonId,
+          name: taxon.name || "",
+          preferredCommonName,
+          iconUri: photo?.url,
+        },
+      } );
+      setActiveTab( OBSERVATIONS_TAB );
+    };
 
     const accessibleName = accessibleTaxonName( speciesCount.taxon, currentUser, t );
 
@@ -173,16 +284,21 @@ const MyObservationsSimple = ( {
         key={itemKey}
         style={gridItemStyle}
         speciesCount={speciesCount}
+        canSearchFromSpeciesTab={canSearchFromSpeciesTab}
         navToTaxonDetails={navToTaxonDetails}
+        searchThisTaxon={searchThisTaxon}
         accessibleName={accessibleName}
         source={source}
       />
     );
   }, [
+    canSearchFromSpeciesTab,
     currentUser,
+    dispatch,
     gridItemStyle,
     navigation,
     route.key,
+    setActiveTab,
     t,
   ] );
 
@@ -212,31 +328,14 @@ const MyObservationsSimple = ( {
     taxa?.length,
   ] );
 
-  const unuploadedObsMissingBasicsIDs = useMemo( () => (
-    observations
-      .filter( o => o.needs_sync && o.missing_basics )
-      .map( o => o.uuid )
-  ), [observations] );
-
-  const numUnuploadedObsMissingBasics = unuploadedObsMissingBasicsIDs.length;
-  const obsMissingBasicsExist = useMemo( ( ) => (
-    numUnuploadedObservations > 0 && numUnuploadedObsMissingBasics > 0
-  ), [numUnuploadedObservations, numUnuploadedObsMissingBasics] );
+  const obsMissingBasicsExist = numUnuploadedObservations > 0 && numUnuploadedObsMissingBasics > 0;
 
   // if user is not logged in, we'll consider all obs 'uploadable' to shepherd people to login flow
   const numUploadableObservations = isDefaultMode && !!currentUser
     ? numUnuploadedObservations - numUnuploadedObsMissingBasics
     : numUnuploadedObservations;
 
-  const renderTabComponent = ( { id } ) => (
-    <StatTab
-      id={id}
-      numTotalObservations={numTotalObservations}
-      numTotalTaxa={numTotalTaxa}
-    />
-  );
-
-  const observationsHeader = ( ) => {
+  const observationsHeader = useMemo( ( ) => {
     if ( layout !== "grid" ) {
       return (
         <SimpleHeader
@@ -267,10 +366,10 @@ const MyObservationsSimple = ( {
         />
       </View>
     );
-  };
+  }, [flashListStyle, isConnected, layout, numTotalObservations, obsMissingBasicsExist] );
 
   const dataFilledWithEmptyBoxes = useMemo( ( ) => {
-    const data = observations;
+    const data = observationIds;
     // In grid layout fill up to 8 items to make sure the grid is filled
     // but don't add the empty boxes at the end of a long existing list
     if ( layout === "grid" && data.length < 8 ) {
@@ -284,7 +383,84 @@ const MyObservationsSimple = ( {
       return [...data, ...emptyBoxesWithId];
     }
     return data;
-  }, [observations, layout] );
+  }, [observationIds, layout] );
+
+  const renderOfflineFallback = ( onPress: ( ) => void ) => (
+    <View className="flex-1 items-center justify-center">
+      <OfflineNotice onPress={onPress} />
+    </View>
+  );
+
+  const renderMapView = ( ) => {
+    if ( isConnected === false ) {
+      return renderOfflineFallback( ( ) => refresh( ) );
+    }
+    return <MyObservationsMapView userId={currentUser?.id} />;
+  };
+
+  const renderSmallGridView = ( ) => {
+    if ( isConnected === false ) {
+      return renderOfflineFallback( ( ) => refresh( ) );
+    }
+    return <MyObservationsGroupedByIconicTaxaView />;
+  };
+
+  const renderObservations = ( ) => {
+    if ( layout === "map" ) { return renderMapView( ); }
+    if ( layout === "smallGrid" ) { return renderSmallGridView( ); }
+    return (
+      <ObservationsFlashList
+        data={dataFilledWithEmptyBoxes}
+        dataCanBeFetched={!!currentUser}
+        fetchFromLastObservation={fetchFromLastObservation}
+        handlePullToRefresh={handlePullToRefresh}
+        handleIndividualUploadPress={handleIndividualUploadPress}
+        hideLoadingWheel={!isFetchingNextPage}
+        hideMetadata={isDefaultMode}
+        hideObsUploadStatus={!currentUser}
+        hideObsStatus={!currentUser}
+        isSimpleObsStatus={isDefaultMode}
+        hideRGLabel={!isDefaultMode || !currentUser}
+        isFetchingNextPage={isFetchingNextPage}
+        isConnected={isConnected}
+        obsListKey="MyObservations"
+        layout={layout}
+        onEndReached={onEndReached}
+        onLayout={onListLayout}
+        onScroll={onScroll}
+        ref={listRef}
+        showObservationsEmptyScreen
+        showNoResults={showNoResults}
+        testID="MyObservationsAnimatedList"
+        listHeaderContent={observationsHeader}
+      />
+    );
+  };
+
+  const renderObservationsTabContent = ( ) => {
+    if ( showSearchOfflineNotice ) {
+      return renderOfflineFallback( ( ) => refresh( ) );
+    }
+    if ( showSearchEmptyState ) {
+      return <SearchEmptyState />;
+    }
+    return (
+      <>
+        { renderObservations( ) }
+        <ObservationsViewBar
+          layout={layout}
+          updateObservationsView={updateObservationsView}
+          viewOptions={viewOptions}
+        />
+        {sortMyObservationsEnabled && layout !== "map" && (
+          <SortButton
+            onPress={() => setOpenSheet( ACTIVE_SHEET.SORT )}
+            accessibilityLabel={t( "Change-observations-sort-order" )}
+          />
+        )}
+      </>
+    );
+  };
 
   const renderOfflineNotice = ( ) => {
     if ( isConnected === false ) {
@@ -301,7 +477,7 @@ const MyObservationsSimple = ( {
     Alert.alert( t( "You-are-offline" ), t( "Please-try-again-when-you-are-online" ) );
   }
 
-  const handleSortConfirm = ( optionId: SPECIES_SORT_BY ) => {
+  const handleSpeciesSortConfirm = ( optionId: SPECIES_SORT ) => {
     if ( currentUser && !isConnected ) {
       showOfflineAlert( );
       return;
@@ -319,8 +495,25 @@ const MyObservationsSimple = ( {
     setOpenSheet( ACTIVE_SHEET.NONE );
   };
 
+  const handleObservationsSortConfirm = ( optionId: OBSERVATIONS_SORT ) => {
+    if ( currentUser && !isConnected ) {
+      showOfflineAlert( );
+      return;
+    }
+    setObservationsSortOptionId( optionId );
+
+    // scroll to the top of the newly sorted list
+    setTimeout( () => {
+      if ( listRef?.current ) {
+        listRef.current.scrollToOffset( { offset: 0, animated: true } );
+      }
+    }, 0 );
+
+    setOpenSheet( ACTIVE_SHEET.NONE );
+  };
+
   const handlePivotCardGridItemPress = ( ) => {
-    const { uuid } = observations[0];
+    const { uuid } = observationIds[0];
     navigation.navigate( {
       key: `Obs-0-${uuid}`,
       name: "ObsDetails",
@@ -335,9 +528,7 @@ const MyObservationsSimple = ( {
           currentUser={currentUser}
           isConnected={isConnected}
           numUploadableObservations={numUploadableObservations}
-          handleSyncButtonPress={() => {
-            handleSyncButtonPress( { unuploadedObsMissingBasicsIDs } );
-          }}
+          handleSyncButtonPress={handleSyncButtonPress}
         />
         <Tabs
           activeColor={String( colors?.inatGreen )}
@@ -347,53 +538,24 @@ const MyObservationsSimple = ( {
               id: OBSERVATIONS_TAB,
               text: t( "Observations" ),
               onPress: () => setActiveTab( OBSERVATIONS_TAB ),
+              renderComponent: ( ) => (
+                <ObservationsStatTab count={numTotalObservations} />
+              ),
             },
             {
               id: TAXA_TAB,
               text: t( "Species" ),
               onPress: () => setActiveTab( TAXA_TAB ),
+              renderComponent: ( ) => (
+                <SpeciesStatTab count={numTotalTaxa} />
+              ),
             },
           ]}
-          TabComponent={renderTabComponent}
         />
-        { activeTab === OBSERVATIONS_TAB && (
-          <>
-            <ObservationsFlashList
-              data={dataFilledWithEmptyBoxes}
-              dataCanBeFetched={!!currentUser}
-              fetchFromLastObservation={fetchFromLastObservation}
-              handlePullToRefresh={handlePullToRefresh}
-              handleIndividualUploadPress={handleIndividualUploadPress}
-              hideLoadingWheel={!isFetchingNextPage}
-              hideMetadata={isDefaultMode}
-              hideObsUploadStatus={!currentUser}
-              hideObsStatus={!currentUser}
-              isSimpleObsStatus={isDefaultMode}
-              hideRGLabel={!isDefaultMode || !currentUser}
-              isFetchingNextPage={isFetchingNextPage}
-              isConnected={isConnected}
-              obsListKey="MyObservations"
-              layout={layout}
-              onEndReached={onEndReached}
-              onLayout={onListLayout}
-              onScroll={onScroll}
-              ref={listRef}
-              showObservationsEmptyScreen
-              showNoResults={showNoResults}
-              testID="MyObservationsAnimatedList"
-              renderHeader={observationsHeader}
-            />
-            <ObservationsViewBar
-              hideMap
-              layout={layout}
-              updateObservationsView={toggleLayout}
-            />
-            {/* <SortButton
-              onPress={() => setOpenSheet( ACTIVE_SHEET.SORT )}
-              accessibilityLabel={t( "Change-observations-sort-order" )}
-            /> */}
-          </>
-        ) }
+        {searchMyObservationsEnabled && (
+          <SearchedTaxonBanner />
+        )}
+        { activeTab === OBSERVATIONS_TAB && renderObservationsTabContent( ) }
         { ( activeTab === TAXA_TAB && taxa.length > 0 ) && (
           <>
             <CustomFlashList
@@ -424,14 +586,27 @@ const MyObservationsSimple = ( {
             />
           </>
         )}
-        { ( activeTab === TAXA_TAB && taxa.length === 0 ) && renderOfflineNotice( )}
+        { ( activeTab === TAXA_TAB && taxa.length === 0 ) && (
+          showSpeciesSearchEmptyState
+            ? <SearchEmptyState />
+            : renderOfflineNotice( )
+        )}
       </ViewWrapper>
-      {openSheet === ACTIVE_SHEET.SORT && (
+      {openSheet === ACTIVE_SHEET.SORT && activeTab === OBSERVATIONS_TAB && (
+        <RadioButtonSheet
+          headerText={t( "SORT-OBSERVATIONS" )}
+          radioValues={observationsSortOptions}
+          selectedValue={observationsSortOptionId}
+          confirm={optionId => handleObservationsSortConfirm( optionId as OBSERVATIONS_SORT )}
+          onPressClose={() => setOpenSheet( ACTIVE_SHEET.NONE )}
+        />
+      )}
+      {openSheet === ACTIVE_SHEET.SORT && activeTab === TAXA_TAB && (
         <RadioButtonSheet
           headerText={t( "SORT-SPECIES" )}
           radioValues={taxaSortOptions}
           selectedValue={speciesSortOptionId}
-          confirm={optionId => handleSortConfirm( optionId as SPECIES_SORT_BY )}
+          confirm={optionId => handleSpeciesSortConfirm( optionId as SPECIES_SORT )}
           onPressClose={() => setOpenSheet( ACTIVE_SHEET.NONE )}
         />
       )}
@@ -444,15 +619,13 @@ const MyObservationsSimple = ( {
             imageComponentOptions={{
               onImageComponentPress: handlePivotCardGridItemPress,
               accessibilityHint: t( "Navigates-to-observation-details" ),
-              imageComponent: (
-                <ObsGridItem
-                  observation={observations[0]}
-                  currentUser={currentUser}
-                  explore={false}
-                  queued={false}
-                  testID="PivotCardGridItem"
-                />
-              ),
+              imageComponent: observationIds.length
+                ? (
+                  <PivotCardObsGridItem
+                    uuid={observationIds[0].uuid}
+                  />
+                )
+                : null,
             }}
           />
           <FiveObservationCard triggerCondition={numTotalObservations === 5} />

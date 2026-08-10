@@ -1,4 +1,8 @@
 // Generic types, please keep alphabetized
+export interface ApiDefaultResult {
+  id: number;
+}
+
 export interface ApiOpts {
   api_token?: string;
 }
@@ -10,25 +14,81 @@ export interface ApiParams {
   ttl?: number;
 }
 
+export interface ApiGetByIdParams extends ApiParams {
+  id: number;
+}
+
 export interface ApiPlace {
   id?: number;
   name?: string;
   display_name?: string;
-  place_type?: number;
+  place_type?: number | null;
 }
 
-export interface ApiProject {
-  icon?: string;
-  id?: number;
-  project_type?: "collection" | "umbrella" | ""; // FYI "" means "traditional"
-  title?: string;
+export interface ApiPost {
+  body: string;
+  id: number;
+  published_at: string;
+  title: string;
 }
 
-export interface ApiResponse {
+// When using POST_FOR_USER_FIELDS
+export interface ApiPostForUser extends ApiPost {
+  parent: {
+    id: number;
+    icon_url: string | null;
+  };
+}
+
+export interface ProjectRulePreference {
+  field: string;
+  value: string | null;
+}
+
+interface ApiObservationField {
+  allowed_values: string | null;
+  datatype: string;
+  description: string | null;
+  id: number;
+  name: string;
+}
+
+interface ApiProjectObservationField {
+  id: number;
+  observation_field: ApiObservationField;
+  position: number;
+  required: boolean | null;
+}
+
+// Result from using PROJECT_SUMMARY_FIELDS
+export interface ApiProjectSummary {
+  icon: string;
+  id: number;
+  project_type: "collection" | "umbrella" | ""; // FYI "" means "traditional"
+  rule_preferences: ProjectRulePreference[];
+  title: string;
+}
+
+// Result from using PROJECT_DETAIL_FIELDS
+export interface ApiProject extends ApiProjectSummary {
+  description: string;
+  header_image_url: string | null;
+  membership_model: "inviteonly" | "open" | null;
+  place_id: number | null;
+  project_observation_fields: ApiProjectObservationField[];
+  user_ids: number[];
+}
+
+// Result from using PROJECT_SUMMARY_POF_FIELDS
+export interface ApiProjectSummaryWithPOF extends ApiProjectSummary {
+  project_observation_fields: ApiProjectObservationField[];
+}
+
+export interface ApiResponse<T> {
   total_results: number;
   page: number;
   per_page: number;
-  results: object[];
+  results: T[];
 }
 
 export interface ApiObservationsUpdatesParams extends ApiParams {
@@ -156,16 +216,28 @@ export interface ApiNotification {
 }
 
 export interface ApiProjectObservation {
-  project: ApiProject;
+  id: number;
+  project: ApiProjectSummary;
+  project_id: number;
+  uuid: string;
+}
+
+// When using OBSERVATION_FIELD_VALUE_FIELDS
+export interface ApiObservationFieldValue {
+  id: number;
+  field_id: number;
+  uuid: string;
+  value: string;
 }
 
 export interface ApiObservation extends ApiRecord {
   comments?: ApiComment[];
   identifications?: ApiIdentification[];
-  non_traditional_projects?: ApiProjectObservation[];
+  non_traditional_projects?: { project: ApiProjectSummary }[];
   observation_photos?: ApiObservationPhoto[];
   observation_sounds?: ApiObservationSound[];
   project_observations?: ApiProjectObservation[];
+  ofvs?: ApiObservationFieldValue[];
   taxon?: ApiTaxon;
   time_observed_at?: string;
   user?: ApiUser;
@@ -186,8 +258,15 @@ export interface ApiSuggestion {
   combined_score: number;
 }
 
-export interface ApiObservationsSearchResponse extends ApiResponse {
-  results: ApiObservation[];
+export interface ApiTotalBounds {
+  swlat: number;
+  swlng: number;
+  nelat: number;
+  nelng: number;
+}
+
+export interface ApiObservationsSearchResponse extends ApiResponse<ApiObservation> {
+  total_bounds?: ApiTotalBounds;
 }
 
 export const ORDER_BY_CREATED_AT = "created_at";
@@ -218,4 +297,5 @@ export interface ApiObservationsSearchParams extends ApiParams {
     typeof ORDER_BY_UPDATED_AT |
     typeof ORDER_BY_VOTES;
   return_bounds?: boolean;
+  unobserved_by_user_id?: number;
 }

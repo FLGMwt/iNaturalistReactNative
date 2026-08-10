@@ -12,6 +12,7 @@
 import { cleanupLogFiles } from "components/Developer/logManagementHelpers";
 import { RealmContext } from "providers/contexts";
 import { useEffect } from "react";
+import User from "realmModels/User";
 import {
   clearComputerVisionPhotos,
   clearGalleryPhotos,
@@ -19,10 +20,13 @@ import {
   clearRotatedOriginalPhotosDirectory,
   clearSyncedMediaForUpload,
 } from "sharedHelpers/clearCaches";
+import { formatApiDatetime } from "sharedHelpers/dateAndTime";
+import { LAST_CRASH_DATA, store as installDataMMKVStorage } from "sharedHelpers/installData";
 import { log } from "sharedHelpers/logger";
 import { logSentinelFiles } from "sharedHelpers/sentinelFiles";
 import getStorageMetrics from "sharedHelpers/storageMetrics";
-import { zustandStorage } from "stores/useStore";
+import syncJoinedProjects from "sharedHelpers/syncJoinedProjects";
+import { useTranslation } from "sharedHooks";
 
 const { useRealm } = RealmContext;
 const logger = log.extend( "useDeferredStartup" );
@@ -64,11 +68,11 @@ const deferTask = (
 
 const checkForPreviousCrash = async () => {
   try {
-    const crashData = zustandStorage.getItem( "LAST_CRASH_DATA" );
+    const crashData = installDataMMKVStorage.getString( LAST_CRASH_DATA );
     if ( crashData ) {
       const parsedData = JSON.parse( crashData.toString() );
       logger.error( "Last Crash Data:", JSON.stringify( parsedData ) );
-      zustandStorage.removeItem( "LAST_CRASH_DATA" );
+      installDataMMKVStorage.delete( LAST_CRASH_DATA );
     }
   } catch ( e ) {
     logger.error( "Failed to process previous crash data", e );
@@ -77,6 +81,7 @@ const checkForPreviousCrash = async () => {
 
 const useDeferredStartup = ( ) => {
   const realm = useRealm( );
+  const { i18n } = useTranslation( );
 
   useEffect( ( ) => {
     // Diagnostic tasks that we need to finish even on a busy thread
@@ -97,6 +102,20 @@ const useDeferredStartup = ( ) => {
     const id8 = deferTask( "clearRollbackPhotos", clearRollbackPhotos );
 
     const id9 = deferTask( "cleanupLogFiles", cleanupLogFiles );
+    const id10 = deferTask( "warmIntlCache", () => {
+      // the first call per instance to formatApiDatetime takes >100ms which would typically
+      // be navigating from MyObs to ObsDetail and locking render during the animation.
+      // Until the Hermes / Intl situation improves, idleCallback is at least a bit better
+      formatApiDatetime( "1970", i18n, { timeZone: "Etc/UTC" } );
+      return Promise.resolve();
+    } );
+    const id11 = deferTask( "syncJoinedProjects", async () => {
+      const currentUserId = User.currentUser( realm )?.id;
+      if ( !currentUserId ) {
+        return;
+      }
+      await syncJoinedProjects( realm, currentUserId );
+    }, 30000 );
 
     return ( ) => {
       cancelIdleCallback( id1 );
@@ -108,8 +127,10 @@ const useDeferredStartup = ( ) => {
       cancelIdleCallback( id7 );
       cancelIdleCallback( id8 );
       cancelIdleCallback( id9 );
+      cancelIdleCallback( id10 );
+      cancelIdleCallback( id11 );
     };
-  }, [realm] );
+  }, [i18n, realm] );
 };
 
 export default useDeferredStartup;

@@ -1,3 +1,12 @@
-iNaturalist es una red social para compartir información sobre biodiversidad y aprender sobre la naturaleza en comunidad.  El principal objetivo es conectar a la gente con la naturaleza, y además generar datos sobre biodiversidad a partir de esos descubrimientos personales que sean valiosos para la comunidad científica.
+Tus fotos de plantas, animales, hongos y demás pueden ayudar a proteger la naturaleza en todo el mundo. iNaturalist es gratuito, sin ánimo de lucro e impulsado por la comunidad.
 
-iNaturalist te ayuda a identificar plantas y animales mediante sugerencias visualmente similares y verificaciones de contribuyentes. ¡Conecta con una comunidad de más de un millón de científicos y naturalistas que te pueden ayudar a aprender más sobre la naturaleza! Registrando y compartiendo tus observaciones, estarás proporcionando datos que los científicos pueden utilizar en sus investigaciones para comprender y proteger mejor la naturaleza.
+iNaturalist ayuda a millones de personas a conocer y documentar la naturaleza que los rodea. Apunta tu cámara a plantas, animales y hongos para obtener sugerencias de identificación instantáneas, y luego comparte tus fotos o grabaciones de sonido como una "observación". Después, tu observación será revisada por una comunidad global de expertos amantes de la naturaleza para convertirla en datos útiles para la ciencia y la conservación. Tus momentos cotidianos de curiosidad pueden contribuir directamente a proteger la naturaleza, sin necesidad de ninguna experiencia previa ni conocimiento para empezar.
+
+iNaturalist es una organización sin ánimo de lucro dedicada a conectar a la gente con la naturaleza y a promover la ciencia de la biodiversidad y la conservación, y está disponible de forma gratuita gracias al generoso apoyo de nuestra comunidad.
+
+KEY FEATURES
+Identifica especies en cualquier lugar del mundo.
+Contribuye a la ciencia compartiendo tus observaciones.
+Lleva un registro de las especies que avistas.
+Explora y protege la biodiversidad. 
+Conecta con entusiastas de la naturaleza y aprende de ellos.

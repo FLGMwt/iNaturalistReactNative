@@ -3,7 +3,8 @@ import {
 } from "@react-native-community/netinfo";
 import { useNavigation } from "@react-navigation/native";
 import type { ApiPhoto, ApiSuggestion } from "api/types";
-import { Body3, Heading4, ViewWrapper } from "components/SharedComponents";
+import { Body3, Heading4 } from "components/SharedComponents";
+import { BottomInsetViewWrapper } from "components/SharedComponents/ViewWrapper";
 import { View } from "components/styledComponents";
 import flattenUploadParams from "components/Suggestions/helpers/flattenUploadParams";
 import {
@@ -27,9 +28,10 @@ import fetchPlaceName from "sharedHelpers/fetchPlaceName";
 import saveObservation from "sharedHelpers/saveObservation";
 import shouldFetchObservationLocation from "sharedHelpers/shouldFetchObservationLocation";
 import {
-  useExitObservationFlow, useLocationPermission, useSuggestions, useWatchPosition,
+  useExitObservationFlow, useLocationPermission, useSuggestions,
 } from "sharedHooks";
 import useDebugMode from "sharedHooks/useDebugMode";
+import useObservationLocation from "sharedHooks/useObservationLocation";
 import {
   internalUseSuggestionsInitialSuggestions,
 } from "sharedHooks/useSuggestions/filterSuggestions";
@@ -286,15 +288,12 @@ const MatchContainer = ( ) => {
 
   const {
     isFetchingLocation,
-    stopWatch,
-    subscriptionId,
     userLocation,
-  } = useWatchPosition( { shouldFetchLocation } );
+  } = useObservationLocation( { shouldFetchLocation } );
 
   const navToLocationPicker = useCallback( ( ) => {
-    stopWatch( subscriptionId );
     navigation.navigate( "LocationPicker" );
-  }, [stopWatch, subscriptionId, navigation] );
+  }, [navigation] );
 
   const latitude = currentObservation?.latitude;
   const longitude = currentObservation?.longitude;
@@ -318,11 +317,14 @@ const MatchContainer = ( ) => {
     }
   }, [currentUserLocation, updateObservationKeys] );
 
-  const handleRefetchSuggestions = useCallback( () => {
+  const handleRefetchSuggestions = useCallback( ( location: {
+    latitude?: number;
+    longitude?: number;
+  } ) => {
     const newScoreImageParams = {
       ...scoreImageParams,
-      lat: currentUserLocation?.latitude,
-      lng: currentUserLocation?.longitude,
+      lat: location?.latitude,
+      lng: location?.longitude,
     };
     dispatch( {
       type: "SET_LOCATION",
@@ -337,8 +339,6 @@ const MatchContainer = ( ) => {
     refetchSuggestions,
     scoreImageParams,
     scrollToTop,
-    currentUserLocation?.latitude,
-    currentUserLocation?.longitude,
   ] );
 
   useEffect( () => {
@@ -352,7 +352,7 @@ const MatchContainer = ( ) => {
     getCurrentUserPlaceName();
 
     if ( !hasRefetchedSuggestions && suggestions ) {
-      handleRefetchSuggestions();
+      handleRefetchSuggestions( userLocation );
     }
   }, [
     userLocation,
@@ -368,7 +368,6 @@ const MatchContainer = ( ) => {
   const onSuggestionChosen = useCallback( ( selection: ApiSuggestion ) => {
     setSelectedSuggestionId( selection.taxon.id );
     scrollToTop( );
-    // TODO: should this set owners_identification_from_vision: false?
   }, [scrollToTop] );
 
   const createUploadParams = useCallback( async ( uri: string, showLocation: boolean ) => {
@@ -458,11 +457,10 @@ const MatchContainer = ( ) => {
     if ( action === "save" ) {
       updateObservationKeys( {
         taxon: taxon || iconicTaxon,
-        owners_identification_from_vision: true,
+        owners_identification_from_vision: !!taxon,
       } );
       await saveObservation( getCurrentObservation( ), cameraRollUris, realm );
     }
-    stopWatch( subscriptionId );
     exitObservationFlow( );
   };
 
@@ -475,7 +473,7 @@ const MatchContainer = ( ) => {
 
   return (
     <>
-      <ViewWrapper isDebug={isDebug} useTopInset={false}>
+      <BottomInsetViewWrapper>
         <Match
           observation={currentObservation}
           obsPhotos={obsPhotos}
@@ -543,7 +541,7 @@ const MatchContainer = ( ) => {
             </Body3>
           </View>
         )}
-      </ViewWrapper>
+      </BottomInsetViewWrapper>
       <PreMatchLoadingScreen isLoading={suggestionsLoading} />
     </>
   );

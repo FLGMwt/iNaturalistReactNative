@@ -81,7 +81,7 @@ const CameraView = ( {
   const standardVideoAspectRatio = 4 / 3;
   const standardPhotoAspectRatio = 4 / 3;
   // Select a format that provides the highest resolution for photos and videos
-  const iosFormat = useCameraFormat( device, [
+  const format = useCameraFormat( device, [
     {
       videoAspectRatio: cameraScreen === "standard"
         ? standardVideoAspectRatio
@@ -95,12 +95,6 @@ const CameraView = ( {
     { photoResolution: "max" },
     { videoResolution: "max" },
   ] );
-  if ( Platform.OS === "android" ) {
-    console.log( "Android is not using a specific camera format because we never got around to" );
-  }
-  const format = Platform.OS === "ios"
-    ? iosFormat
-    : undefined;
   // Set the exposure to the middle of the min and max exposure
   const exposure = ( device.maxExposure + device.minExposure ) / 2;
 
@@ -156,12 +150,17 @@ const CameraView = ( {
     ],
   );
 
+  const gesture
+    = Platform.OS === "android"
+      ? Gesture.Simultaneous( tapToFocus, pinchToZoom )
+      : Gesture.Simultaneous( tapToFocus, panToZoom, pinchToZoom );
+
   // Note that overflow-hidden handles what seems to be a bug in android in
   // which the Camera overflows its view
   return (
     <>
       <GestureDetector
-        gesture={Gesture.Simultaneous( tapToFocus, panToZoom, pinchToZoom )}
+        gesture={gesture}
         className="overflow-hidden"
       >
         <ReanimatedCamera

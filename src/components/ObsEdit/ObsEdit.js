@@ -1,18 +1,18 @@
 // @flow
 
 import { useIsFocused, useNavigation } from "@react-navigation/native";
-import { ViewWrapper } from "components/SharedComponents";
+import { SharedStackViewWrapper } from "components/SharedComponents/ViewWrapper";
 import { View } from "components/styledComponents";
 import type { Node } from "react";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Animated } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import shouldFetchObservationLocation from "sharedHelpers/shouldFetchObservationLocation";
 import {
   useCurrentUser,
   useLocationPermission,
-  useWatchPosition,
 } from "sharedHooks";
+import useObservationLocation from "sharedHooks/useObservationLocation";
 import useStore from "stores/useStore";
 import { getShadow } from "styles/global";
 
@@ -70,10 +70,8 @@ const ObsEdit = ( ): Node => {
 
   const {
     isFetchingLocation,
-    stopWatch,
-    subscriptionId,
     userLocation,
-  } = useWatchPosition( { shouldFetchLocation } );
+  } = useObservationLocation( { shouldFetchLocation } );
 
   useEffect( ( ) => {
     if ( userLocation?.latitude ) {
@@ -85,10 +83,10 @@ const ObsEdit = ( ): Node => {
     resetUploadObservationsSlice( );
   }, [resetUploadObservationsSlice] );
 
-  const navToLocationPicker = useCallback( ( ) => {
-    stopWatch( subscriptionId );
+  const navToLocationPicker = ( ) => {
+    setNeedLocation( false );
     navigation.navigate( "LocationPicker" );
-  }, [stopWatch, subscriptionId, navigation] );
+  };
 
   const latitude = currentObservation?.latitude;
   const longitude = currentObservation?.longitude;
@@ -110,7 +108,7 @@ const ObsEdit = ( ): Node => {
 
   return (
     <>
-      <ViewWrapper testID="obs-edit">
+      <SharedStackViewWrapper testID="obs-edit">
         <KeyboardAwareScrollView
           stickyHeaderIndices={[0]}
         >
@@ -158,18 +156,18 @@ const ObsEdit = ( ): Node => {
             </View>
           )}
         </KeyboardAwareScrollView>
-      </ViewWrapper>
-      {savedOrUploadedMultiObsFlow && <MultipleObservationsUploadStatus />}
-      {currentObservation && (
-        <BottomButtonsContainer
-          currentObservation={currentObservation}
-          currentObservationIndex={currentObservationIndex}
-          observations={observations}
-          passesEvidenceTest={passesEvidenceTest}
-          setCurrentObservationIndex={setCurrentObservationIndex}
-          transitionAnimation={fade}
-        />
-      )}
+        {savedOrUploadedMultiObsFlow && <MultipleObservationsUploadStatus />}
+        {currentObservation && (
+          <BottomButtonsContainer
+            currentObservation={currentObservation}
+            currentObservationIndex={currentObservationIndex}
+            observations={observations}
+            passesEvidenceTest={passesEvidenceTest}
+            setCurrentObservationIndex={setCurrentObservationIndex}
+            transitionAnimation={fade}
+          />
+        )}
+      </SharedStackViewWrapper>
       {renderLocationPermissionGate( {
         // If the user grants location permission while on this screen,
         // we want to start watching the location no matter how the observation

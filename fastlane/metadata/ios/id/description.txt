@@ -1,14 +1,12 @@
-Arahkan kamera ke tumbuhan, hewan, & jamur untuk melihat rekomendasi spesies saat Anda berada di luar, atau impor foto dari galeri Anda. iNaturalist membantu jutaan orang seperti Anda untuk mempelajari alam lebih lanjut menggunakan rekomendasi AI yang didukung oleh komunitas pecinta alam global yang memiliki pengetahuan.
+Foto tumbuhan, hewan, dan jamur kamu dapat membantu melindungi alam di seluruh dunia. iNaturalist gratis, nirlaba, dan didukung komunitas.
 
-iNaturalist tidak hanya menggunakan identifikasi AI—pengamatan Anda akan ditinjau oleh orang-orang sungguhan dan dibagikan untuk ilmu pengetahuan untuk membantu melindungi spesies.
+iNaturalist membantu jutaan orang mempelajari dan mendokumentasikan alam di sekitar mereka. Arahkan kamera Anda ke tumbuhan, hewan, dan jamur untuk mendapatkan saran identifikasi instan, lalu bagikan foto atau rekaman suara Anda sebagai "pengamatan". Kemudian, tunggu pengamatan Anda ditinjau oleh komunitas global pecinta alam yang berpengetahuan luas untuk mengubahnya menjadi titik data yang berguna bagi upaya sains dan konservasi. Momen rasa ingin tahu Anda sehari-hari dapat berkontribusi secara langsung dalam melindungi alam. Anda tidak perlu pengalaman atau pengetahuan sebelumnya untuk memulai.
+
+iNaturalist merupakan organisasi nirlaba yang berorientasi misi yang diperuntukkan untuk menghubungkan orang dengan alam serta memajukan ilmu dan konservasi keanekaragaman hayati, dan tersedia secara gratis berkat berbagai dukungan dari komunitas kami.
 
 FITUR UTAMA
-Identifikasi spesies dari mana saja di dunia
-Catat spesies yang Anda lihat
-Berkontribusi untuk ilmu pengetahuan dengan membagikan pengamatan Anda
-Jelajahi dan lindungi keanekaragaman hayati 
-Terhubung dan belajar dari penggemar alam lainnya
-
-Misi nirlaba iNaturalist adalah untuk menghubungkan orang-orang dengan alam dan memajukan ilmu pengetahuan serta konservasi. iNaturalist tersedia secara gratis berkat dukungan dari komunitas donatur kami yang murah hati.
-
-Jelajahi dan pelajari lebih banyak lagi di https://www.inaturalist.org.
+• Identifikasi spesies dari mana saja di dunia
+• Ikut berkontribusi untuk ilmu pengetahuan dengan membagikan pengamatan Anda
+• Catat spesies yang Anda lihat
+• Jelajahi dan lindungi keanekaragaman hayati 
+• Terhubung dan belajar dari penggemar alam lainnya
